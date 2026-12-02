@@ -6,19 +6,16 @@ import './repo.css'
 
 type RepoCardProps = {
   project: RepoProject
-  /** Two-digit index in the infrastructure list. */
-  index: string
   visual: ReactNode
 }
 
 /** One infrastructure repo: copy and links beside its own diagram. */
-export function RepoCard({ project, index, visual }: RepoCardProps) {
+export function RepoCard({ project, visual }: RepoCardProps) {
   const titleId = `proj-${project.slug}-title`
   return (
-    <article className="proj-repo" aria-labelledby={titleId}>
+    <article id={`project-${project.slug}`} tabIndex={-1} className="proj-repo" aria-labelledby={titleId}>
       <div className="proj-repo-body">
         <p className="proj-repo-kicker">
-          <span className="proj-repo-index">{index}</span>
           {repoPath(project.repo)}
         </p>
         <h3 id={titleId} className="proj-repo-title">

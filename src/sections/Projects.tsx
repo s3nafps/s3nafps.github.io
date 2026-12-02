@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Reveal, Stagger, StaggerItem } from '../components/motion/Reveal.tsx'
-import { SplitText } from '../components/motion/SplitText.tsx'
+import { ArrowDown } from 'lucide-react'
+import { Reveal } from '../components/motion/Reveal.tsx'
 import { repoProjects, trackr } from '../data/projects.ts'
 import type { RepoProject } from '../data/types.ts'
 import { LandingZoneDiagram } from './projects/LandingZoneDiagram.tsx'
@@ -24,11 +24,10 @@ function visualFor(project: RepoProject): ReactNode {
   }
 }
 
-/** Numbered divider that opens each half of the section. */
-function Chapter({ index, label, meta, className = '' }: { index: string; label: string; meta: string; className?: string }) {
+/** Divider that opens each half of the section. */
+function Chapter({ label, meta, className = '' }: { label: string; meta: string; className?: string }) {
   return (
     <Reveal as="p" className={`proj-chapter ${className}`} y={14} blur={false}>
-      <span className="proj-chapter-index">{index}</span>
       <span className="proj-chapter-label">{label}</span>
       <span className="proj-chapter-line" aria-hidden="true" />
       <span className="proj-chapter-meta">{meta}</span>
@@ -40,38 +39,34 @@ export function Projects() {
   return (
     <section id="projects" className="section proj" aria-labelledby="proj-title">
       <div className="container">
-        <div className="section-head section-head--split proj-head">
-          <div>
-            <Reveal>
-              <p className="eyebrow">03 — Projects</p>
-            </Reveal>
-            <h2 id="proj-title" className="section-title proj-title">
-              <SplitText parts={['Four things, in public.']} />
-            </h2>
-          </div>
-          <Reveal delay={0.1} className="proj-lead-wrap">
-            <p className="section-lead proj-lead">
-              Trackr for Android, then three infrastructure repos. Install the APK, or read the code.
-            </p>
-          </Reveal>
+        <div className="section-head proj-head">
+          <h2 id="proj-title" className="section-title">Projects</h2>
+          <nav className="proj-index" aria-label="Project directory">
+            <ul>
+              {[...repoProjects, trackr].map((project) => (
+                <li key={project.slug}>
+                  <a href={`#project-${project.slug}`}>
+                    <span className="proj-index-name">{project.title}</span>
+                    <span className="proj-index-label">{project.indexLabel}</span>
+                    <ArrowDown size={16} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <Chapter index="01" label="Android app" meta={trackr.stack.slice(0, 2).join(' · ')} />
-        <TrackrShowcase />
-
-        <Chapter
-          className="proj-chapter--repos"
-          index="02"
-          label="Infrastructure repos"
-          meta={`${repoProjects.length} repos on GitHub`}
-        />
-        <Stagger as="ul" className="proj-repos" stagger={0.08}>
-          {repoProjects.map((project, index) => (
-            <StaggerItem as="li" key={project.slug} className="proj-cell">
-              <RepoCard project={project} index={String(index + 1).padStart(2, '0')} visual={visualFor(project)} />
-            </StaggerItem>
+        <Chapter label="Infrastructure" meta={`${repoProjects.length} repos on GitHub`} />
+        <ul className="proj-repos">
+          {repoProjects.map((project) => (
+            <li key={project.slug} className="proj-cell">
+              <RepoCard project={project} visual={visualFor(project)} />
+            </li>
           ))}
-        </Stagger>
+        </ul>
+
+        <Chapter className="proj-chapter--app" label="Android app" meta={trackr.stack.slice(0, 2).join(' · ')} />
+        <TrackrShowcase />
       </div>
     </section>
   )

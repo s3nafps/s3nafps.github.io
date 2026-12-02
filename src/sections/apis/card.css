@@ -13,11 +13,11 @@
 .apis-card-top { display: flex; align-items: center; gap: 12px; }
 .apis-card-icon { display: none; }
 .apis-card-category {
-  color: var(--muted); font: 500 0.68rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); font: 500 .75rem/1.35 var(--font-body);
 }
 
 .apis-card-title { font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; }
-.apis-card-open { text-align: left; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+.apis-card-open { min-height: 28px; text-align: left; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
 .apis-card-open::after { content: ''; position: absolute; inset: 0; z-index: 3; }
 .apis-card-open:focus-visible { outline: none; }
 .apis-card-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }

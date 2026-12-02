@@ -142,10 +142,6 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
-      <div className="proj-fan-glow" aria-hidden="true">
-        <span className="proj-fan-glow-violet" />
-        <span className="proj-fan-glow-amber" />
-      </div>
 
       <div className="proj-fan-stage">
         <motion.div

@@ -1,99 +1,102 @@
-import { motion } from 'motion/react'
-import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react'
-import { profile, proofStats, terminalScenes } from '../data/profile.ts'
+import type { PointerEvent } from 'react'
+import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, MapPin } from 'lucide-react'
+import { profile, proofStats } from '../data/profile.ts'
+import { repoProjects } from '../data/projects.ts'
 import type { ApifyStoreState } from '../hooks/useApifyStore.ts'
-import { CountUp } from '../components/motion/CountUp.tsx'
-import { EASE_OUT } from '../components/motion/ease.ts'
-import { SplitText } from '../components/motion/SplitText.tsx'
-import { Terminal } from '../components/Terminal.tsx'
 import './hero.css'
 
-const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.65, delay, ease: EASE_OUT },
-})
+const healthCheck = repoProjects.find((project) => project.slug === 'adhealthcheck')
+const headlineStats = proofStats.filter((stat) => stat.suffix !== '%')
+
+function positionLens(event: PointerEvent<HTMLSpanElement>) {
+  if (event.pointerType !== 'mouse') return
+  const preview = event.currentTarget
+  const bounds = preview.getBoundingClientRect()
+  preview.style.setProperty('--lens-x', `${event.clientX - bounds.left}px`)
+  preview.style.setProperty('--lens-y', `${event.clientY - bounds.top}px`)
+  preview.dataset.inspecting = ''
+}
 
 export function Hero({ store }: { store: ApifyStoreState }) {
-  const actorCount = store.summary.actorCount
-
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="container hero-mast">
         <p className="hero-mast-kicker">{profile.role}</p>
-        <p className="hero-mast-status">
-          <span className="live-dot" />
-          {profile.status}
-        </p>
+        <p className="hero-mast-status">{profile.status}</p>
       </div>
 
       <div className="hero-inner container">
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title">
-            <SplitText
-              immediate
-              delay={0.04}
-              parts={[
-                { text: 'Mohamed', br: true },
-                { text: 'Senator', className: 'hero-name-last' },
-              ]}
-            />
+            Mohamed <span className="hero-name-last">Senator</span>
           </h1>
-
-          <motion.p className="hero-summary" {...fade(0.28)}>
-            {profile.summary}
-          </motion.p>
-
-          <motion.div className="hero-actions" {...fade(0.38)}>
+          <p className="hero-summary">
+            I run Windows and network infrastructure and automate recurring work with PowerShell.
+            My public projects include cloud infrastructure, data APIs, and an Android app.
+          </p>
+          <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">
-              The work <ArrowRight size={16} className="icon-shift" aria-hidden="true" />
+              View projects <ArrowRight size={16} className="icon-shift" aria-hidden="true" />
             </a>
             <a className="btn btn-ghost" href={profile.links.cv} download>
               Download CV <Download size={15} aria-hidden="true" />
             </a>
-          </motion.div>
-
-          <motion.ul className="hero-meta" {...fade(0.48)}>
-            <li>
-              <MapPin size={14} aria-hidden="true" /> {profile.location}
-            </li>
+          </div>
+          <ul className="hero-meta">
+            <li><MapPin size={14} aria-hidden="true" /> {profile.location}</li>
             <li>
               <a href={profile.links.github} target="_blank" rel="noreferrer">
-                <Github size={14} aria-hidden="true" /> github.com/s3nafps
+                <Github size={14} aria-hidden="true" /> GitHub
               </a>
             </li>
             <li>
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
-                <Linkedin size={14} aria-hidden="true" /> linkedin.com/in/mohamedsenator
+                <Linkedin size={14} aria-hidden="true" /> LinkedIn
               </a>
             </li>
-            <li>
-              <a href={profile.links.apify} target="_blank" rel="noreferrer">
-                apify.com/s3nafps
-              </a>
-            </li>
-          </motion.ul>
+            <li><a href={profile.links.apify} target="_blank" rel="noreferrer">Apify</a></li>
+          </ul>
         </div>
 
-        <motion.div className="hero-visual" {...fade(0.2)}>
-          <p className="hero-log-label">
-            <span>log</span>
-            <span>commands from the repos</span>
-          </p>
-          <Terminal scenes={terminalScenes} />
-        </motion.div>
+        {healthCheck?.image && (
+          <figure className="hero-report">
+            <figcaption className="hero-report-caption">
+              <h2>{healthCheck.title}</h2>
+              <p>Weekly Active Directory checks went from about three hours to five minutes.</p>
+            </figcaption>
+            <a className="hero-report-sample" href={healthCheck.image}>
+              <span className="hero-report-link">Open the full sample report <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span
+                className="hero-report-preview"
+                onPointerMove={positionLens}
+                onPointerLeave={event => delete event.currentTarget.dataset.inspecting}
+                onPointerCancel={event => delete event.currentTarget.dataset.inspecting}
+              >
+                <img
+                  src={healthCheck.image}
+                  alt="The sample summarizes failed checks, warnings and passed checks."
+                  width={1200}
+                  height={1000}
+                  fetchPriority="high"
+                />
+                <span className="hero-report-lens" aria-hidden="true">
+                  <img src={healthCheck.image} alt="" width={1200} height={1000} />
+                </span>
+              </span>
+            </a>
+          </figure>
+        )}
       </div>
 
       <dl className="hero-stats container">
-        {proofStats.map((stat, index) => {
-          const value = stat.label.includes('Apify') ? actorCount : stat.value
+        {headlineStats.map((stat) => {
+          const isApify = stat.label.includes('Apify')
+          const value = isApify ? store.summary.actorCount : stat.value
           return (
-            <motion.div className="hero-stat" key={stat.label} {...fade(0.5 + index * 0.05)}>
-              <dd>
-                <CountUp className="hero-stat-value" value={value} prefix={stat.prefix} suffix={stat.suffix} margin="0px" />
-              </dd>
-              <dt className="hero-stat-label">{stat.label}</dt>
-            </motion.div>
+            <div className="hero-stat" key={stat.label}>
+              <dt className="hero-stat-label">{isApify ? 'Public tools on Apify' : stat.label}</dt>
+              <dd className="hero-stat-value">{stat.prefix}{value.toLocaleString('en-US')}{stat.suffix}</dd>
+            </div>
           )
         })}
       </dl>

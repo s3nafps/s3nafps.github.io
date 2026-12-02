@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { motion, useIsPresent, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { EASE_OUT } from '../../components/motion/ease.ts'
 import type { ActorWithStats } from '../../data/types.ts'
 import { actorStoreUrl, buildSnippets } from '../../lib/apify.ts'
@@ -137,7 +137,7 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
                 <span>{actor.category}</span>
                 {actor.featured ? (
                   <span className="apis-dialog-featured">
-                    <Sparkles size={12} aria-hidden="true" /> Featured
+                    Featured
                   </span>
                 ) : null}
               </p>

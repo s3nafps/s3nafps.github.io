@@ -11,7 +11,6 @@
   display: inline-flex; align-items: baseline; gap: 10px;
   color: var(--muted); font: 400 0.75rem/1.4 var(--font-mono);
 }
-.proj-repo-index { color: var(--accent); letter-spacing: 0.08em; }
 .proj-repo-title { margin-top: 8px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .proj-repo-tagline { margin-top: 8px; color: var(--ink-2); font-size: 1.08rem; line-height: 1.4; }
 .proj-repo-desc { margin-top: 10px; max-width: 58ch; color: var(--muted); font-size: 0.98rem; line-height: 1.65; }
@@ -30,6 +29,5 @@
 }
 @media (max-width: 900px) {
   .proj-repo { grid-template-columns: minmax(0, 1fr); }
-  .proj-repo-visual { order: -1; }
   .proj-visual { min-height: 220px; }
 }

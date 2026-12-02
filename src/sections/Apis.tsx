@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Reveal } from '../components/motion/Reveal.tsx'
-import { SplitText } from '../components/motion/SplitText.tsx'
 import { profile } from '../data/profile.ts'
 import type { ApifyStoreState } from '../hooks/useApifyStore.ts'
 import { useMediaQuery } from '../hooks/useMediaQuery.ts'
@@ -58,11 +57,8 @@ export function Apis({ store }: { store: ApifyStoreState }) {
       <div className="container">
         <div className="section-head section-head--split apis-head">
           <div>
-            <Reveal>
-              <p className="eyebrow">02 — Apify Actors</p>
-            </Reveal>
             <h2 id="apis-title" className="section-title apis-title">
-              <SplitText parts={['Live on the Apify Store.']} />
+              APIs on Apify
             </h2>
           </div>
           <Reveal delay={0.15} className="apis-head-aside">

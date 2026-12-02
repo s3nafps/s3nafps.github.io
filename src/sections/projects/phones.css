@@ -1,4 +1,4 @@
-/* Trackr phone fan: CSS-built devices over a brand glow, with carousel controls.
+/* Trackr phone fan: CSS-built devices with carousel controls.
    The devices themselves are always dark, in both themes. */
 .proj-fan {
   --phone-w: clamp(196px, 19.5vw, 272px);
@@ -10,25 +10,6 @@
 }
 [data-theme='light'] .proj-fan {
   --phone-shadow: 0 54px 70px -36px rgba(30, 27, 75, 0.5), 0 24px 34px -26px rgba(30, 27, 75, 0.35);
-}
-
-/* Glow: Trackr violet behind the fan, an amber spark like the icon's dot. */
-.proj-fan-glow { display: none; }
-.proj-fan-glow span { position: absolute; border-radius: 50%; will-change: transform, opacity; }
-.proj-fan-glow-violet {
-  left: 8%; top: 8%; width: 84%; height: 78%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--trackr-violet) 42%, transparent), color-mix(in srgb, var(--trackr-violet) 12%, transparent) 55%, transparent);
-  animation: proj-breathe 9s var(--ease-in-out) infinite alternate;
-}
-.proj-fan-glow-amber {
-  left: 60%; top: 6%; width: 28%; height: 26%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--trackr-amber) 20%, transparent), transparent);
-  animation: proj-breathe 7s var(--ease-in-out) -3s infinite alternate;
-}
-[data-theme='light'] .proj-fan-glow { opacity: 0.7; }
-@keyframes proj-breathe {
-  from { opacity: 0.65; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1.06); }
 }
 
 /* Stage: the center phone sits in flow; side phones are stacked behind it and fanned out. */
@@ -60,14 +41,14 @@
   --bezel: calc(var(--phone-w) * 0.03);
   --radius: calc(var(--phone-w) * 0.155);
   position: relative; padding: var(--rim); border-radius: var(--radius);
-  background: linear-gradient(150deg, #5a5e6b 0%, #23252d 16%, #121318 48%, #1c1e25 84%, #4a4d58 100%);
+  background: #33343c;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), var(--phone-shadow);
 }
 /* Side keys: power on the right, volume on the left. */
 .proj-phone::before,
 .proj-phone::after {
   content: ''; position: absolute; width: 3px; border-radius: 2px;
-  background: linear-gradient(90deg, #2c2f38, #4a4e5a);
+  background: #42434e;
 }
 .proj-phone::before { right: -2px; top: 24%; height: 9%; }
 .proj-phone::after { left: -2px; top: 17%; height: 14%; }

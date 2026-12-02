@@ -1,17 +1,41 @@
-.proj-title { max-width: none; }
-.proj-head { align-items: flex-end; }
-.proj-lead-wrap { flex: 0 1 42ch; }
-.proj-lead { margin-top: 0; }
+.proj-head {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 24px clamp(28px, 5vw, 64px);
+}
+.proj-index li { border-top: 1px solid var(--line); }
+.proj-index li:first-child { border-color: var(--line-strong); }
+.proj-index li:last-child { border-bottom: 1px solid var(--line); }
+.proj-index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding-block: 12px;
+  min-height: 48px;
+}
+.proj-index-name { font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.1 var(--font-display); }
+.proj-index-label { font-size: .875rem; line-height: 1.35; color: var(--muted); }
+.proj-index svg, .proj-index a:is(:hover, :focus-visible) .proj-index-name { color: var(--accent); }
+.proj-index a:is(:hover, :focus-visible) .proj-index-name { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 740px) {
+  .proj-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .proj-index a { grid-template-columns: minmax(0, 1fr) auto; }
+  .proj-index-label { grid-column: 1; }
+  .proj-index svg { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 .proj-chapter {
   display: flex; align-items: center; gap: 14px; margin-bottom: 8px;
-  color: var(--muted); font: 500 0.74rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); font: 500 0.74rem/1.4 var(--font-mono);
 }
-.proj-chapter-index { color: var(--accent); }
 .proj-chapter-label { color: var(--ink); }
 .proj-chapter-line { flex: 1; min-width: 24px; height: 1px; background: var(--line-strong); }
 .proj-chapter-meta { letter-spacing: 0.02em; text-transform: none; }
-.proj-chapter--repos { margin-top: clamp(64px, 8vw, 96px); }
+.proj-chapter--app { margin-top: clamp(64px, 8vw, 96px); }
 
 .proj-repos { display: grid; border-top: 1px solid var(--ink); }
 .proj-cell { display: grid; min-width: 0; }

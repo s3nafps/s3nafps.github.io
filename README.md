@@ -69,8 +69,8 @@ called over REST, from the JavaScript or Python API clients, or by AI agents thr
 ## About this site
 
 A single page with a light theme toggle, set like a field runbook: warm paper or
-iron, one amber accent, and serif headlines. A terminal replays real commands from
-the projects, the tool list is a static index, and the Apify Actors are a filterable
+iron, one amber accent, and serif headlines. The homepage shows a sample ADHealthCheck report and the measured weekly time saving.
+The tool list is a static index, and the Apify Actors are a filterable
 catalog with video previews and an API dialog (cURL, JavaScript, Python and MCP
 snippets). Trackr keeps its phone showcase, and the experience timeline fills as you
 scroll. All motion respects `prefers-reduced-motion`.
@@ -100,7 +100,7 @@ pnpm preview      # serve the production build
 | `src/data/` | All copy as typed data: profile, experience, Actors, projects |
 | `src/lib/apify.ts` | Apify Store client (fetch, cache, merge) and API snippet builders |
 | `src/sections/` | One file per page section, each with its own CSS |
-| `src/components/` | Nav, terminal and the motion primitives (`Reveal`, `SplitText`, `CountUp`, …) |
+| `src/components/` | Nav and the motion primitives (`Reveal`, `SplitText`, `CountUp`, …) |
 | `src/styles/` | Design tokens (dark/light) and shared utilities |
 | `public/media/` | Full-size Actor promo media (linked from the Apify Store READMEs — do not move) |
 | `public/previews/` | Lightweight posters, preview loops and screenshots used by the page |

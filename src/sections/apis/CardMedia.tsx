@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Play, Sparkles } from 'lucide-react'
+import { Play } from 'lucide-react'
 import type { ActorWithStats } from '../../data/types.ts'
 import { useInViewVideo } from '../../hooks/useInViewVideo.ts'
 import { ActorCover } from './ActorCover.tsx'
@@ -59,7 +59,7 @@ export function CardMedia({ actor, active }: CardMediaProps) {
       <span className="apis-media-shade" aria-hidden="true" />
       {actor.featured ? (
         <span className="apis-badge">
-          <Sparkles size={12} aria-hidden="true" /> Featured
+          Featured
         </span>
       ) : null}
       {canPreview ? (

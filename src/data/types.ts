@@ -66,6 +66,7 @@ export type TerminalScene = {
 }
 
 export type RepoProject = {
+  indexLabel: string
   slug: string
   title: string
   tagline: string

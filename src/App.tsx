@@ -17,15 +17,24 @@ function App() {
   const { theme, toggle } = useTheme()
   const store = useApifyStore()
 
-  // React renders after the browser's own jump to #fragment, so deep links like
-  // /#experience would land at the top. Scroll there once mounted, and again after
-  // web fonts settle (they change the layout height above the target).
+  // React mounts the sections after the browser first looks for the fragment.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (!id) return
-    const go = () => document.getElementById(id)?.scrollIntoView({ block: 'start' })
-    go()
-    document.fonts?.ready.then(go).catch(() => {})
+    const fragment = window.location.hash
+    if (!fragment) return
+    let id: string
+    try {
+      id = decodeURIComponent(fragment.slice(1))
+    } catch {
+      return
+    }
+    const target = document.getElementById(id)
+    if (!target) return
+    if (target.matches('[tabindex="-1"]')) target.focus({ preventScroll: true })
+    const align = () => {
+      if (window.location.hash === fragment) target.scrollIntoView({ block: 'start' })
+    }
+    align()
+    document.fonts?.ready.then(align).catch(() => {})
   }, [])
 
   return (

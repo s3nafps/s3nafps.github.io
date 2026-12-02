@@ -1,9 +1,8 @@
 .contact { padding-bottom: clamp(48px, 7vw, 88px); }
-.contact-inner { display: grid; justify-items: start; }
-.contact-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.contact-inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 .contact-status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.92rem; }
 
-.contact-title { margin-top: 18px; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 0.92; }
+.contact-title { margin-top: 12px; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 0.92; }
 
 .contact-email-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
@@ -14,6 +13,7 @@
   color: var(--ink); font: 500 clamp(1.35rem, 3.4vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.03em;
 }
 .contact-email-text {
+  overflow-wrap: anywhere;
   background-image: linear-gradient(var(--accent), var(--accent));
   background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
 }

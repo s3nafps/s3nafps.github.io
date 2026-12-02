@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Clock, Copy, Download, Github, Linkedin, MapPin, Webhook, type LucideIcon } from 'lucide-react'
 import { profile } from '../data/profile.ts'
-import { Reveal } from '../components/motion/Reveal.tsx'
-import { SplitText } from '../components/motion/SplitText.tsx'
 import { EASE_OUT } from '../components/motion/ease.ts'
 import './contact.css'
 
@@ -25,60 +23,28 @@ export function Contact() {
   const emailRef = useRef<HTMLSpanElement>(null)
 
   return (
-      <section id="contact" className="section contact" aria-labelledby="contact-title">
-        <div className="container">
-            <div className="contact-inner">
-              <Reveal className="contact-top" y={12} blur={false}>
-                <p className="eyebrow">05 — Contact</p>
-                <p className="contact-status">
-                  <span className="live-dot" />
-                  {profile.status}
-                </p>
-              </Reveal>
-
-              <h2 id="contact-title" className="contact-title">
-                <SplitText parts={['Write to me.']} />
-              </h2>
-
-              <Reveal className="contact-email-row" delay={0.12} y={12} blur={false}>
-                <a className="contact-email" href={`mailto:${profile.email}`}>
-                  <span ref={emailRef} className="contact-email-text">
-                    {profile.email}
-                  </span>
-                  <ArrowUpRight className="contact-email-arrow" size={28} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-                <CopyEmail email={profile.email} fallbackTarget={emailRef} />
-              </Reveal>
-
-              <motion.ul
-                className="contact-links"
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.45 } } }}
-              >
-                {LINKS.map((link) => (
-                  <motion.li
-                    key={link.label}
-                    variants={{
-                      hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
-                      show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE_OUT } },
-                    }}
-                  >
-                    <LinkTile link={link} />
-                  </motion.li>
-                ))}
-              </motion.ul>
-
-              <Reveal className="contact-meta" delay={0.2} y={8} blur={false}>
-                <span>
-                  <MapPin size={14} aria-hidden="true" /> {profile.location}
-                </span>
-                <LocalTime />
-              </Reveal>
-            </div>
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="container contact-inner">
+        <p className="contact-status">{profile.status}</p>
+        <h2 id="contact-title" className="contact-title">Contact</h2>
+        <div className="contact-email-row">
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            <span ref={emailRef} className="contact-email-text">{profile.email}</span>
+            <ArrowUpRight className="contact-email-arrow" size={28} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+          <CopyEmail email={profile.email} fallbackTarget={emailRef} />
         </div>
-      </section>
+        <ul className="contact-links">
+          {LINKS.map((link) => (
+            <li key={link.label}><LinkTile link={link} /></li>
+          ))}
+        </ul>
+        <div className="contact-meta">
+          <span><MapPin size={14} aria-hidden="true" /> {profile.location}</span>
+          <LocalTime />
+        </div>
+      </div>
+    </section>
   )
 }
 

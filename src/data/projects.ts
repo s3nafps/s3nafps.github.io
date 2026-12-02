@@ -4,6 +4,7 @@ const screenshot = (name: string, alt: string) => ({ src: `/previews/trackr/${na
 
 export const trackr: AppProject = {
   slug: 'trackr',
+  indexLabel: 'Android watchlist',
   title: 'Trackr',
   tagline: 'Track movies, TV and anime with your friends.',
   description:
@@ -33,10 +34,11 @@ export const trackr: AppProject = {
 export const repoProjects: RepoProject[] = [
   {
     slug: 'adhealthcheck',
+    indexLabel: 'Active Directory audits',
     title: 'ADHealthCheck',
-    tagline: 'Active Directory audits in minutes, not hours.',
+    tagline: 'A five-minute audit of an Active Directory domain.',
     description:
-      'A PowerShell module that audits an AD domain for health and security problems and produces a scored HTML report plus JSON. It grew out of a weekly manual check that took about three hours.',
+      'I built this PowerShell module for a weekly health check that used to take about three hours. It flags problems and records the findings in HTML and JSON.',
     highlights: ['27 rules across 10 areas', 'Scored HTML + JSON reports', 'Kerberos, delegation, LAPS & replication checks'],
     stack: ['PowerShell 5.1 & 7', 'Pester', 'PSScriptAnalyzer', 'GitHub Actions'],
     repo: 'https://github.com/s3nafps/ADHealthCheck-PowerShell',
@@ -44,6 +46,7 @@ export const repoProjects: RepoProject[] = [
   },
   {
     slug: 'gcp-landing-zone',
+    indexLabel: 'Private Kubernetes cluster',
     title: 'GCP Landing Zone',
     tagline: 'A private, hardened GKE platform with keyless CI.',
     description:
@@ -54,6 +57,7 @@ export const repoProjects: RepoProject[] = [
   },
   {
     slug: 'vps-platform',
+    indexLabel: 'Linux host automation',
     title: 'VPS Platform',
     tagline: 'One VPS, hardened and run entirely from code.',
     description:

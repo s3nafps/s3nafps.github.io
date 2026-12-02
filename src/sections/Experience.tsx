@@ -4,7 +4,6 @@ import { BadgeCheck } from 'lucide-react'
 import { certifications, experience } from '../data/experience.ts'
 import type { Certification, Experience as Role } from '../data/types.ts'
 import { Reveal } from '../components/motion/Reveal.tsx'
-import { SplitText } from '../components/motion/SplitText.tsx'
 import { EASE_OUT } from '../components/motion/ease.ts'
 import './experience.css'
 
@@ -34,14 +33,11 @@ export function Experience() {
       <div className="container">
         <div className="section-head section-head--split exp-head">
           <div>
-            <Reveal>
-              <p className="eyebrow">04 — Experience</p>
-            </Reveal>
             <h2 id="exp-title" className="section-title exp-title">
-              <SplitText parts={['Where the work happened.']} />
+              Experience
             </h2>
             <Reveal delay={0.1}>
-              <p className="section-lead">Most recent first. Service desk, then networks, then air-gapped Windows.</p>
+              <p className="section-lead">Systems and network operations, from service desk to air-gapped Windows infrastructure.</p>
             </Reveal>
           </div>
           <Reveal className="exp-range" delay={0.25} y={16}>

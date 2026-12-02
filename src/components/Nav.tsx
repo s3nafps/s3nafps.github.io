@@ -171,13 +171,12 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
             >
-              {NAV_ITEMS.map((item, index) => (
+              {NAV_ITEMS.map((item) => (
                 <motion.li
                   key={item.id}
                   variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } } }}
                 >
                   <a href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
-                    <span className="mobile-menu-index">0{index + 1}</span>
                     {item.label}
                   </a>
                 </motion.li>
