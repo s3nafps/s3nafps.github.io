@@ -24,7 +24,7 @@ PROFILE = {
     "name": "Mohamed Senator",
     "title": "Systems Administrator / Cloud Infrastructure & Automation",
     "location": "Algiers, Algeria",
-    "phone": "+213 541 176 852",
+    "phone": "+213 792 375 449",
     "email": "mohamed.senator@icloud.com",
     "linkedin": "linkedin.com/in/mohamedsenator",
     "github": "github.com/s3nafps",
