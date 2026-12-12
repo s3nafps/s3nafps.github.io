@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../data/profile.ts'
 import { useMediaQuery } from '../hooks/useMediaQuery.ts'
@@ -26,25 +26,10 @@ type NavProps = {
 
 export function Nav({ theme, onToggleTheme }: NavProps) {
   const active = useScrollSpy(SECTION_IDS)
-  const { scrollY } = useScroll()
-  const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const compact = useMediaQuery('(max-width: 920px)')
   const shellRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const previous = scrollY.getPrevious() ?? 0
-    setScrolled(latest > 24)
-    // Tuck the bar away on a clear downward scroll, bring it back on a clear upward one.
-    // Small deltas (end of a wheel notch, trackpad momentum) leave it as it is.
-    const focusInside = headerRef.current?.contains(document.activeElement) ?? false
-    if (menuOpen || focusInside || latest <= 480) setHidden(false)
-    else if (latest > previous + 4) setHidden(true)
-    else if (latest < previous - 4) setHidden(false)
-  })
 
   // The sheet only exists on compact layouts: close it if the viewport grows (tablet rotation).
   useEffect(() => {
@@ -86,14 +71,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
 
   return (
     <div ref={shellRef}>
-      <motion.header
-        ref={headerRef}
-        className={`nav${scrolled ? ' is-scrolled' : ''}`}
-        onFocusCapture={() => setHidden(false)}
-        initial={{ y: -90, opacity: 0 }}
-        animate={{ y: hidden ? -96 : 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: EASE_OUT }}
-      >
+      <header className="nav">
         <nav className="nav-inner container" aria-label="Primary">
           <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>
             <img src="/favicon.svg" width="34" height="34" alt="" />
@@ -147,7 +125,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {menuOpen && compact ? (

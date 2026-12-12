@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { ArrowDown } from 'lucide-react'
-import { Reveal } from '../components/motion/Reveal.tsx'
+import { ArrowDownRight } from 'lucide-react'
+import { PixelIcon } from '../components/PixelIcon.tsx'
 import { repoProjects, trackr } from '../data/projects.ts'
 import type { RepoProject } from '../data/types.ts'
 import { LandingZoneDiagram } from './projects/LandingZoneDiagram.tsx'
@@ -24,48 +24,41 @@ function visualFor(project: RepoProject): ReactNode {
   }
 }
 
-/** Divider that opens each half of the section. */
-function Chapter({ label, meta, className = '' }: { label: string; meta: string; className?: string }) {
-  return (
-    <Reveal as="p" className={`proj-chapter ${className}`} y={14} blur={false}>
-      <span className="proj-chapter-label">{label}</span>
-      <span className="proj-chapter-line" aria-hidden="true" />
-      <span className="proj-chapter-meta">{meta}</span>
-    </Reveal>
-  )
-}
+const icons = {
+  adhealthcheck: 'monitor',
+  trackr: 'phone',
+  'vps-platform': 'server',
+  'gcp-landing-zone': 'cloud',
+} as const
 
 export function Projects() {
   return (
-    <section id="projects" className="section proj" aria-labelledby="proj-title">
-      <div className="container">
-        <div className="section-head proj-head">
-          <h2 id="proj-title" className="section-title">Projects</h2>
-          <nav className="proj-index" aria-label="Project directory">
-            <ul>
-              {[...repoProjects, trackr].map((project) => (
-                <li key={project.slug}>
-                  <a href={`#project-${project.slug}`}>
-                    <span className="proj-index-name">{project.title}</span>
-                    <span className="proj-index-label">{project.indexLabel}</span>
-                    <ArrowDown size={16} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <Chapter label="Infrastructure" meta={`${repoProjects.length} repos on GitHub`} />
-        <ul className="proj-repos">
-          {repoProjects.map((project) => (
-            <li key={project.slug} className="proj-cell">
-              <RepoCard project={project} visual={visualFor(project)} />
+    <section id="projects" aria-labelledby="proj-title">
+      <nav className="directory" aria-label="Project directory">
+        <h2 id="proj-title" className="section-title"><PixelIcon name="folder" />Project directory</h2>
+        <ul>
+          {[...repoProjects, trackr].map(project => (
+            <li key={project.slug}>
+              <a href={`#project-${project.slug}`}>
+                <PixelIcon name={icons[project.slug as keyof typeof icons] ?? 'folder'} />
+                <strong>{project.title}</strong>
+                <span>{project.indexLabel}</span>
+                <ArrowDownRight aria-hidden="true" />
+              </a>
             </li>
           ))}
+          <li>
+            <a href="#apis">
+              <PixelIcon name="data" /><strong>Data APIs</strong>
+              <span>Apify Store catalog</span><ArrowDownRight aria-hidden="true" />
+            </a>
+          </li>
         </ul>
-
-        <Chapter className="proj-chapter--app" label="Android app" meta={trackr.stack.slice(0, 2).join(' · ')} />
+      </nav>
+      <div className="container stories">
+        {repoProjects.map(project => (
+          <RepoCard key={project.slug} project={project} visual={visualFor(project)} />
+        ))}
         <TrackrShowcase />
       </div>
     </section>

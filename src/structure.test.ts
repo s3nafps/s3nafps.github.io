@@ -108,4 +108,7 @@ const hero = read('src/sections/Hero.tsx')
 for (const slug of ['adhealthcheck', 'vps-platform', 'trackr']) {
   assert.ok(hero.includes(`#project-${slug}`))
 }
+const directory = read('src/sections/Projects.tsx')
+assert.ok(directory.includes('Project directory') && directory.includes('#apis'), 'Directory must include the API catalog')
+assert.ok(directory.includes('#project-'), 'Directory must link to project articles')
 console.log('structure check passed')

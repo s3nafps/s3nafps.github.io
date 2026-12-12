@@ -79,7 +79,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
   const pageVisible = usePageVisible()
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  const [userPaused, setUserPaused] = useState(false)
+  const [userPaused, setUserPaused] = useState(true)
 
   const running = inView && pageVisible && !hovered && !focused && !userPaused && !reduceMotion
   const { index, direction, goTo } = useAutoAdvance(shots.length, CYCLE_MS, running)

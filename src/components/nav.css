@@ -51,5 +51,5 @@
   .nav-tools { margin-right: -9px; }
 }
 @media (max-width: 366px) {
-  .nav-brand-text { max-width: 7ch; }
+  .nav-brand-text { max-width: 5em; overflow-wrap: normal; }
 }

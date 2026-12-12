@@ -81,12 +81,12 @@
 
 /* Controls: dots with a progress fill, plus pause/play. */
 .proj-fan-controls {
-  position: relative; z-index: 4; display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 3px 4px 3px 8px;
+  position: relative; z-index: 4; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 100%; margin-top: 4px;
   border: 1px solid var(--line); border-radius: 0;
   background: var(--bg);
 }
 .proj-dots { display: flex; align-items: center; }
-.proj-dot { display: grid; place-items: center; min-width: 24px; height: 30px; padding: 0 8px; border-radius: var(--radius-pill); }
+.proj-dot { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border-radius: var(--radius-pill); }
 /* Resting dots stay above 3:1 against the control bar. */
 .proj-dot-track {
   display: block; width: 7px; height: 7px; overflow: hidden; border-radius: var(--radius-pill);
@@ -100,7 +100,7 @@
   background: var(--accent);
 }
 .proj-fan-toggle {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--line); color: var(--muted); transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 .proj-fan-toggle:hover { color: var(--ink); border-color: var(--line-strong); background: var(--surface-2); }

@@ -53,6 +53,7 @@
   content: '';
   position: absolute;
   bottom: 100%;
+  pointer-events: auto;
   left: 50%;
   height: var(--rise);
   width: 2px;
@@ -61,8 +62,9 @@
 .monitors { --rise: 3.5cqw; }
 .monitors span { left: 56%; }
 .phone { --rise: 5.5cqw; }
-.phone span { left: 68%; }
+.phone span { left: 1.7cqw; transform: none; }
 .server { --rise: 2.3cqw; }
+.server span { left: 57%; }
 .object:is(:hover, :focus-visible) { color: var(--accent); }
 .object:is(:hover, :focus-visible)::after {
   content: '';

@@ -45,6 +45,7 @@ export function RepoCard({ project, visual }: RepoCardProps) {
         </div>
       </div>
       <div className="proj-repo-visual">{visual}</div>
+      <a href="#projects" className="directory-return">↑ Project directory</a>
     </article>
   )
 }

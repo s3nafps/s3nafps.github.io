@@ -96,6 +96,7 @@ export function TrackrShowcase() {
           )
         })}
       </Stagger>
+      <a href="#projects" className="directory-return">↑ Project directory</a>
     </article>
   )
 }
