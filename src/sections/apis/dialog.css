@@ -18,7 +18,7 @@
   position: absolute; inset: 0; border-radius: var(--radius-xl);
   border: 1px solid var(--line-strong);
   background: var(--bg-elev);
-  box-shadow: 0 24px 60px -30px var(--apis-drop);
+  box-shadow: 5px 5px var(--ink);
 }
 
 /* Window bar: sticks to the top so Close stays reachable while scrolling on phones. */
@@ -35,7 +35,7 @@
 }
 .apis-dialog-path strong { color: var(--ink); font-weight: 500; }
 .apis-dialog-close {
-  display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 2px;
   border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 60%, transparent); color: var(--ink);
   transition: background-color .2s, border-color .2s, transform .3s var(--ease-out);
 }
@@ -55,7 +55,7 @@
   color: var(--muted); font: 500 .75rem/1.35 var(--font-body);
 }
 .apis-dialog-featured { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
-.apis-dialog-title { font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.1; letter-spacing: -0.04em; }
+.apis-dialog-title { font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.1; letter-spacing: 0; }
 .apis-dialog-tagline { color: var(--muted); font-size: 0.98rem; line-height: 1.65; }
 
 /* Facts: hairline grid; price takes the full first row. */
@@ -78,8 +78,8 @@
 }
 @media (max-width: 640px) {
   .apis-dialog-frame { padding: 8px; }
-  .apis-dialog-surface { border-radius: 22px; }
-  .apis-dialog-bar { padding: 8px 8px 8px 14px; border-radius: 22px 22px 0 0; }
+  .apis-dialog-surface { border-radius: 2px; }
+  .apis-dialog-bar { padding: 8px 8px 8px 14px; border-radius: 2px 2px 0 0; }
   .apis-dialog-main { padding: 8px; gap: 18px; }
   .apis-dialog-info { padding: 0 6px; }
   .apis-dialog-cta { justify-self: stretch; }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { Reveal } from '../components/motion/Reveal.tsx'
+import { PixelIcon } from '../components/PixelIcon.tsx'
 import { profile } from '../data/profile.ts'
 import type { ApifyStoreState } from '../hooks/useApifyStore.ts'
 import { useMediaQuery } from '../hooks/useMediaQuery.ts'
@@ -11,7 +11,7 @@ import { ActorGrid } from './apis/ActorGrid.tsx'
 import { CategoryFilter } from './apis/CategoryFilter.tsx'
 import { LivePanel } from './apis/LivePanel.tsx'
 import { useModalLock } from './apis/modal.ts'
-import { SNIPPET_TABS, countByCategory, featuredFirst, iconFallback, riseInView, type CategoryFilter as Filter } from './apis/shared.ts'
+import { countByCategory, featuredFirst, riseInView, type CategoryFilter as Filter } from './apis/shared.ts'
 import './apis.css'
 
 const GRID_ID = 'apis-grid'
@@ -30,7 +30,6 @@ export function Apis({ store }: { store: ApifyStoreState }) {
   const [expanded, setExpanded] = useState(false)
   const clipped = phone && !expanded && visible.length > PHONE_PREVIEW + 1
   const shown = clipped ? visible.slice(0, PHONE_PREVIEW) : visible
-  const spotlightSlug = ordered.find((actor) => actor.featured)?.slug
   const selected = openSlug ? (store.actors.find((actor) => actor.slug === openSlug) ?? null) : null
   const hasStats = store.actors.some((actor) => actor.stats)
 
@@ -52,30 +51,11 @@ export function Apis({ store }: { store: ApifyStoreState }) {
 
   return (
     <section id="apis" className="section apis" aria-labelledby="apis-title">
-      <div className="apis-bg" aria-hidden="true" />
-
       <div className="container">
-        <div className="section-head section-head--split apis-head">
-          <div>
-            <h2 id="apis-title" className="section-title apis-title">
-              APIs on Apify
-            </h2>
-          </div>
-          <Reveal delay={0.15} className="apis-head-aside">
-            <p className="section-lead">
-              Each Actor runs in the Apify cloud and bills per event (a page, a result or a report). Call it over REST, from
-              the JavaScript or Python API client, or let an AI agent use it through MCP.
-            </p>
-            <ul className="chip-list apis-protocols" aria-label="Ways to call an Actor">
-              {SNIPPET_TABS.map((tab) => (
-                <li key={tab.id} className="chip">
-                  {tab.label}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-
+        <h2 id="apis-title" className="section-title"><PixelIcon name="data" />Data APIs</h2>
+        <p className="section-lead">
+          I publish these tools on Apify. Pick one to see its pricing, watch a demo or copy an example for cURL, JavaScript, Python or MCP.
+        </p>
         <LivePanel status={store.status} summary={store.summary} hasStats={hasStats} />
 
         <motion.div className="apis-toolbar" {...riseInView(0.15)}>
@@ -85,7 +65,7 @@ export function Apis({ store }: { store: ApifyStoreState }) {
           </p>
         </motion.div>
 
-        <ActorGrid id={GRID_ID} actors={shown} spotlightSlug={spotlightSlug} suspended={selected !== null} onOpen={openActor} />
+        <ActorGrid id={GRID_ID} actors={shown} suspended={selected !== null} onOpen={openActor} />
 
         {clipped ? (
           <div className="apis-more">
@@ -104,29 +84,12 @@ export function Apis({ store }: { store: ApifyStoreState }) {
           </div>
         ) : null}
 
-        <motion.div className="apis-cta" {...riseInView(0.05)}>
-          <div className="apis-cta-icons" aria-hidden="true">
-            {ordered.slice(0, 5).map((actor) => (
-              <img
-                key={actor.slug}
-                src={actor.media.icon}
-                alt=""
-                width={40}
-                height={40}
-                loading="lazy"
-                decoding="async"
-                onError={iconFallback}
-              />
-            ))}
-          </div>
-          <div className="apis-cta-copy">
-            <p className="apis-cta-title">{store.summary.actorCount} public Actors on the Apify Store</p>
-            <p className="apis-cta-sub">New Actors show up on this page automatically, straight from the Store API.</p>
-          </div>
-          <a className="btn btn-primary apis-cta-btn" href={profile.links.apify} target="_blank" rel="noreferrer">
-            Browse all Actors on Apify <ArrowUpRight size={16} className="icon-lift" aria-hidden="true" />
+        <div className="apis-cta">
+          <a href="#projects" className="directory-return">↑ Project directory</a>
+          <a className="btn btn-primary" href={profile.links.apify} target="_blank" rel="noreferrer">
+            Apify Store <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-        </motion.div>
+        </div>
       </div>
 
       {createPortal(

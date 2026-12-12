@@ -9,7 +9,7 @@ import './media.css'
 
 type CardMediaProps = {
   actor: ActorWithStats
-  /** Play the muted preview loop (hover/focus, or in view for the spotlight card). */
+  /** Play the muted preview loop on hover or focus. */
   active: boolean
 }
 

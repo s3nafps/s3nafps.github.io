@@ -40,6 +40,7 @@
 .apis-endpoint:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-3) 45%, transparent); }
 .apis-endpoint:focus-visible { outline-offset: -3px; }
 .apis-endpoint-method {
+  flex: none; white-space: nowrap;
   padding: 3px 7px; border-radius: 6px; background: color-mix(in srgb, var(--green) 14%, transparent);
   color: var(--green-ink); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em;
 }
@@ -67,4 +68,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .apis-console[data-status='loading']::after { animation: none; opacity: 0; }
+}
+
+@media (max-width: 400px) {
+  .apis-endpoint { gap: 6px; padding-inline: 10px; font-size: .72rem; }
+  .apis-endpoint-path { white-space: normal; }
+  .apis-console-stat, .apis-console-stat + .apis-console-stat { padding-inline: 8px; }
+  .apis-console-stat dd { white-space: normal; }
 }

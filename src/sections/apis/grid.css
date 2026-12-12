@@ -1,4 +1,0 @@
-/* Actor catalog: one row per Actor. */
-.apis-grid { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
-.apis-grid-item { display: flex; min-width: 0; border-bottom: 1px solid var(--line); }
-.apis-grid-item--wide { grid-column: auto; }

@@ -1,23 +1,18 @@
-.caps-ledger {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
+.caps {
+  background: var(--bg-elev);
+  padding-bottom: 0;
+  border-top: 2px solid;
 }
-.caps-pillar { min-width: 0; padding: 22px 28px 8px 0; }
-.caps-pillar + .caps-pillar { padding-left: 28px; border-left: 1px solid var(--line); }
-.caps-pillar-head { display: grid; gap: 6px; margin-bottom: 8px; }
-.caps-pillar-name { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
-.caps-pillar-intent { max-width: 36ch; color: var(--muted); font-size: 0.98rem; }
-
-.caps-list { display: grid; }
-.caps-list li {
-  padding: 18px 0; border-top: 1px solid var(--line);
+.skill-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  margin-top: 26px;
 }
-.caps-title { font-size: 1.35rem; }
-.caps-desc { margin-top: 6px; color: var(--ink-2); font-size: 0.98rem; line-height: 1.55; }
-.caps-items { margin-top: 8px; color: var(--muted); font: 400 0.8rem/1.5 var(--font-mono); }
-
-@media (max-width: 800px) {
-  .caps-ledger { grid-template-columns: minmax(0, 1fr); }
-  .caps-pillar { padding: 22px 0 8px; }
-  .caps-pillar + .caps-pillar { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+.skill-columns h3 { font-size: clamp(30px, 3vw, 42px); color: var(--accent); }
+.skill-columns dl > div { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.skill-columns dt { font-size: 1.1rem; font-weight: 700; }
+.skill-columns dd { color: var(--muted); }
+@media (max-width: 720px) {
+  .skill-columns { grid-template-columns: 1fr; gap: 32px; }
 }

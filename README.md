@@ -68,12 +68,13 @@ called over REST, from the JavaScript or Python API clients, or by AI agents thr
 
 ## About this site
 
-A single page with a light theme toggle, set like a field runbook: warm paper or
-iron, one amber accent, and serif headlines. The homepage shows a sample ADHealthCheck report and the measured weekly time saving.
-The tool list is a static index, and the Apify Actors are a filterable
-catalog with video previews and an API dialog (cURL, JavaScript, Python and MCP
-snippets). Trackr keeps its phone showcase, and the experience timeline fills as you
-scroll. All motion respects `prefers-reduced-motion`.
+An illustrated pixel-art workstation overlooking Algiers. Each monitor, phone
+or server link opens a project story. The directory works on every screen.
+The theme switch changes the scene from day to night. Local Jersey 10 and DM
+Sans fonts are bundled with their licenses in `public/fonts/`.
+
+The site includes an Active Directory report, an interactive Trackr gallery,
+cloud and VPS diagrams, and a filterable API catalog with videos and examples.
 
 The APIs section reads **live data from the public Apify Store API**
 (`GET https://api.apify.com/v2/store?username=s3nafps`, no token needed) and merges
@@ -112,6 +113,7 @@ To update the copy, edit the files in `src/data/`. To refresh media, run
 `python scripts/make-previews.py --trackr ../trackr --adhc ../ADHealthCheck-PowerShell`
 (needs ffmpeg and Pillow). To regenerate the social image, run `node scripts/make-og.mjs`
 (needs Playwright).
+When the browser blocks local files, run the dev server and set `OG_CARD_URL` to its `/scripts/og-card.html` page. Set `CHROMIUM_PATH` to use an installed Chromium executable.
 
 ### CI and deploy
 

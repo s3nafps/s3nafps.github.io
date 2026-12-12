@@ -1,3 +1,4 @@
+import { PixelIcon } from '../components/PixelIcon.tsx'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Clock, Copy, Download, Github, Linkedin, MapPin, Webhook, type LucideIcon } from 'lucide-react'
@@ -26,7 +27,7 @@ export function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container contact-inner">
         <p className="contact-status">{profile.status}</p>
-        <h2 id="contact-title" className="contact-title">Contact</h2>
+        <h2 id="contact-title" className="section-title contact-title"><PixelIcon name="mail" />Contact</h2>
         <div className="contact-email-row">
           <a className="contact-email" href={`mailto:${profile.email}`}>
             <span ref={emailRef} className="contact-email-text">{profile.email}</span>
@@ -44,6 +45,7 @@ export function Contact() {
           <LocalTime />
         </div>
       </div>
+      <img className="coast" src="/desk/algiers.webp" alt="" width="2172" height="724" loading="lazy" />
     </section>
   )
 }

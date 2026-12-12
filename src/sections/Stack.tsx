@@ -9,7 +9,7 @@ export function Stack() {
     <section id="stack" className="stack" aria-labelledby="stack-title">
       <div className="container stack-sheet">
         <h2 id="stack-title" className="stack-title">
-          Tools
+          Tools I use
         </h2>
         {stackRows.map((row, index) => (
           <div className="stack-row" key={ROW_LABELS[index]}>

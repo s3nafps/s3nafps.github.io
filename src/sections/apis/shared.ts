@@ -1,5 +1,4 @@
 import type { SyntheticEvent } from 'react'
-import type { Variants } from 'motion/react'
 import { Building2, Podcast, Radar, Radio, Search, Sparkles, type LucideIcon } from 'lucide-react'
 import { EASE_OUT } from '../../components/motion/ease.ts'
 import { actorCategories } from '../../data/actors.ts'
@@ -74,21 +73,6 @@ export function coverIcon(actor: ActorWithStats): LucideIcon {
   if (/podcast|rss/i.test(`${actor.title} ${actor.tags.join(' ')}`)) return Podcast
   return CATEGORY_ICONS[actor.category]
 }
-
-/** Grid items: rise and sharpen in (staggered by index), blur out when filtered away. */
-export const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 28, scale: 0.97, filter: 'blur(8px)' },
-  show: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    filter: 'blur(0px)',
-    transition: { duration: 0.75, ease: EASE_OUT, delay: Math.min(index, 8) * 0.06 },
-  }),
-  exit: { opacity: 0, scale: 0.94, filter: 'blur(6px)', transition: { duration: 0.25, ease: EASE_OUT } },
-}
-
-export const LAYOUT_SPRING = { type: 'spring', stiffness: 320, damping: 32, mass: 0.9 } as const
 
 /** Fade-and-rise once in view, without `filter` (keeps backdrop-filter glass working inside). */
 export const riseInView = (delay = 0) => ({

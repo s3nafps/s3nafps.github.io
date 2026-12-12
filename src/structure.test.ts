@@ -101,8 +101,6 @@ for (const dir of mediaDirs) {
   }
 }
 
-
-
 for (const mode of ['day', 'night']) assert.ok(exists(`public/desk/${mode}.webp`))
 const hero = read('src/sections/Hero.tsx')
 for (const slug of ['adhealthcheck', 'vps-platform', 'trackr']) {
@@ -111,4 +109,6 @@ for (const slug of ['adhealthcheck', 'vps-platform', 'trackr']) {
 const directory = read('src/sections/Projects.tsx')
 assert.ok(directory.includes('Project directory') && directory.includes('#apis'), 'Directory must include the API catalog')
 assert.ok(directory.includes('#project-'), 'Directory must link to project articles')
+assert.ok(read('src/sections/apis/ActorGrid.tsx').includes('apis-list'), 'Use the compact API list')
+assert.ok(read('src/components/Footer.tsx').includes('Back to the desk'))
 console.log('structure check passed')
