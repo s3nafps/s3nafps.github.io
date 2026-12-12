@@ -35,10 +35,12 @@ export function Apis({ store }: { store: ApifyStoreState }) {
 
   useModalLock(selected !== null, openerRef)
 
-  const openActor = useCallback((slug: string, opener: HTMLElement) => {
+  function openActor(slug: string, opener: HTMLElement) {
+    // Keep the opener mounted if a landscape phone rotates while the dialog is open.
+    if (shown.findIndex(actor => actor.slug === slug) >= PHONE_PREVIEW) setExpanded(true)
     openerRef.current = opener
     setOpenSlug(slug)
-  }, [])
+  }
   const closeActor = useCallback(() => setOpenSlug(null), [])
 
   // After "Show all", continue keyboard focus at the first newly revealed card.

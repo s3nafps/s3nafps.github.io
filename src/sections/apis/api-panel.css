@@ -73,7 +73,9 @@
 
 @media (max-width: 520px) {
   .apis-pre { font-size: 0.74rem; padding-left: 10px; }
-  .apis-tab { padding-inline: 9px; }
+  .apis-tab { padding-inline: 5px; }
+  .apis-tabs { flex-wrap: wrap; }
+  .apis-code-bar { gap: 2px; padding-inline: 2px; }
   /* Icon-only on phones; the label stays in the accessible name. */
   .apis-copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .apis-copy { position: relative; width: 32px; padding: 0; justify-content: center; }

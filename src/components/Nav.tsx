@@ -127,41 +127,25 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
         </nav>
       </header>
 
-      <AnimatePresence>
-        {menuOpen && compact ? (
-          <motion.div
-            id="mobile-menu"
-            className="mobile-menu"
-            initial={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 40px) 34px)' }}
-            animate={{ opacity: 1, clipPath: 'circle(150% at calc(100% - 40px) 34px)' }}
-            exit={{ opacity: 0, clipPath: 'circle(0% at calc(100% - 40px) 34px)' }}
-            transition={{ duration: 0.55, ease: EASE_OUT }}
-          >
-            <motion.ul
-              initial="hidden"
-              animate="show"
-              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
-            >
-              {NAV_ITEMS.map((item) => (
-                <motion.li
-                  key={item.id}
-                  variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } } }}
-                >
-                  <a href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
-                    {item.label}
-                  </a>
-                </motion.li>
-              ))}
-            </motion.ul>
-            <div className="mobile-menu-footer">
-              <a className="btn btn-primary" href={profile.links.cv} download onClick={() => setMenuOpen(false)}>
-                <Download size={16} aria-hidden="true" /> Download CV
-              </a>
-              <a className="mobile-menu-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {menuOpen && compact && (
+        <div id="mobile-menu" className="mobile-menu">
+          <ul>
+            {NAV_ITEMS.map(item => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mobile-menu-footer">
+            <a className="btn btn-primary" href={profile.links.cv} download onClick={() => setMenuOpen(false)}>
+              <Download size={16} aria-hidden="true" /> Download CV
+            </a>
+            <a className="mobile-menu-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

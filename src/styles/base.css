@@ -79,7 +79,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 0;
   border: 0; background: none; border-radius: 0;
-  color: var(--muted); font: 400 0.78rem/1.45 var(--font-mono); letter-spacing: 0; 
+  color: var(--muted); font: 400 0.78rem/1.45 var(--font-mono); letter-spacing: 0;
 }
 .chip-list { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 

@@ -1,0 +1,54 @@
+// Run against the built site with pnpm preview running and Playwright installed.
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+
+const { chromium } = createRequire(import.meta.url)('playwright')
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+
+try {
+  const page = await browser.newPage({ viewport: { width: 320, height: 740 } })
+  page.setDefaultTimeout(5000)
+  await page.route('https://api.apify.com/**', route => route.abort())
+  await page.goto(process.env.PREVIEW_URL ?? 'http://localhost:4173/')
+  await page.locator('[data-status=offline]').waitFor({ state: 'attached' })
+  await page.evaluate(() => document.fonts.ready)
+  const focused = async locator => assert.ok(await locator.evaluate(el => el === document.activeElement))
+
+  await page.getByLabel('Open menu').click()
+  await page.locator('#mobile-menu a:focus').waitFor()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Tab')
+  await page.locator('#mobile-menu').waitFor({ state: 'detached' })
+  await focused(page.locator('.intro a'))
+
+  const actors = page.locator('.apis-card-open')
+  await actors.first().click()
+  const tabs = page.locator('.apis-tabs')
+  await tabs.waitFor()
+  assert.ok(await tabs.evaluate(el => el.scrollWidth <= el.clientWidth), 'All language tabs fit')
+  await page.keyboard.press('Escape')
+  await page.locator('.apis-dialog-layer').waitFor({ state: 'detached' })
+  await focused(actors.first())
+
+  await page.setViewportSize({ width: 740, height: 360 })
+  await actors.nth(8).click()
+  await page.getByRole('dialog').waitFor()
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+  await page.keyboard.press('Escape')
+  await page.locator('.apis-dialog-layer').waitFor({ state: 'detached' })
+  await focused(actors.nth(8))
+
+  await page.setViewportSize({ width: 921, height: 740 })
+  await page.locator('.nav-links').waitFor()
+  const links = page.locator('.nav-links a')
+  assert.ok(await links.evaluateAll(nodes => nodes.length && nodes.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
+  for (const link of await page.locator('.object').all()) {
+    const fragment = await link.getAttribute('href')
+    await link.click()
+    await focused(page.locator(fragment))
+  }
+  console.log('Workbench navigation, catalog and focus checks passed')
+} finally {
+  await browser.close()
+}

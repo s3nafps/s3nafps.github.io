@@ -21,6 +21,7 @@
 .nav-brand { margin-right: auto; gap: 12px; font-size: 1.25em; }
 .nav-tools { gap: 1vw; }
 .nav-links { gap: 2.5vw; }
+.nav-links a { min-width: 44px; justify-content: center; }
 .nav a:is(:hover, [aria-current]), .nav button:hover { color: var(--accent); }
 .nav a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
 .nav-cv { gap: 3px; min-width: 44px; }

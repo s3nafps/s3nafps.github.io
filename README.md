@@ -115,6 +115,8 @@ To update the copy, edit the files in `src/data/`. To refresh media, run
 (needs Playwright).
 When the browser blocks local files, run the dev server and set `OG_CARD_URL` to its `/scripts/og-card.html` page. Set `CHROMIUM_PATH` to use an installed Chromium executable.
 
+To check keyboard navigation, phone rotation and the offline API list, start `pnpm preview` after building and run `node scripts/check-workbench.mjs` in a second terminal with Playwright installed. Set `PREVIEW_URL` if using a different port.
+
 ### CI and deploy
 
 GitHub Actions runs install → lint → test → build on every pull request
