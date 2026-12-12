@@ -79,3 +79,32 @@
   .intro p { font-size: clamp(17px, 4.3vw, 23px); margin-block: .65em; max-width: 45ch; }
   .workbench { max-width: 680px; margin: 18px auto 0; }
 }
+
+.desk-animation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.desk-playback {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.desk-playback svg {
+  box-sizing: content-box;
+  padding: 5px;
+  background: var(--bg);
+  border: 2px solid;
+  box-shadow: 2px 2px var(--ink);
+}
+.desk-playback:hover svg { color: var(--accent); }
+@media (max-width: 640px) {
+  .desk-playback { bottom: -16px; right: -9px; }
+}

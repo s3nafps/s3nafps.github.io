@@ -1,3 +1,4 @@
+import { DeskAnimation } from './DeskAnimation.tsx'
 import { ArrowDown } from 'lucide-react'
 import type { Theme } from '../hooks/useTheme.ts'
 import './hero.css'
@@ -18,6 +19,7 @@ export function Hero({ theme }: { theme: Theme }) {
           height={1024}
           fetchPriority="high"
         />
+        <DeskAnimation theme={theme} />
         <a className="object monitors" href="#project-adhealthcheck"><span>ADHealthCheck</span></a>
         <a className="object phone" href="#project-trackr"><span>Trackr</span></a>
         <a className="object server" href="#project-vps-platform"><span>VPS Platform</span></a>
