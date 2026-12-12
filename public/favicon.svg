@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#141311"/>
-  <rect x="0" y="60" width="64" height="4" fill="#e8b56a"/>
-  <text x="32" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="500" fill="#f4efe6" text-anchor="middle">MS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges">
+  <path fill="#0b233c" d="M1 0h14v1h1v1h1v1h1v14h-1v1H1v-1H0V1h1z"/>
+  <path fill="#396092" d="M1 1h2v7h12V2h1v1h1v14h-2V9H3v8H1z"/>
+  <path fill="#ffedc4" d="M4 1h10v6H4zm0 9h10v7H4z"/>
+  <path fill="#142a46" d="M10 2h3v4h-3z"/>
+  <path fill="#d9523a" d="M5 11h8v2H5zm0 3h8v1H5z"/>
 </svg>

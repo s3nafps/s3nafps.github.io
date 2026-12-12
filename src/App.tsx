@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { Footer } from './components/Footer.tsx'
 import { Nav } from './components/Nav.tsx'
-import { ScrollProgress } from './components/ScrollProgress.tsx'
 import { useApifyStore } from './hooks/useApifyStore.ts'
 import { useTheme } from './hooks/useTheme.ts'
 import { Apis } from './sections/Apis.tsx'
@@ -40,14 +39,13 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
-      <ScrollProgress />
       <Nav theme={theme} onToggleTheme={toggle} />
       <main id="main">
-        <Hero store={store} />
-        <Stack />
-        <Capabilities />
-        <Apis store={store} />
+        <Hero theme={theme} />
         <Projects />
+        <Apis store={store} />
+        <Capabilities />
+        <Stack />
         <Experience />
         <Contact />
       </main>

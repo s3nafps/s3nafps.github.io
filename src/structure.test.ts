@@ -8,7 +8,7 @@ const exists = (path: string) => existsSync(new URL(path, root))
 
 // Page structure: sections render in the approved order
 const app = read('src/App.tsx')
-const order = ['<Hero ', '<Stack ', '<Capabilities ', '<Apis ', '<Projects ', '<Experience ', '<Contact ']
+const order = ['<Hero ', '<Projects ', '<Apis ', '<Capabilities ', '<Stack ', '<Experience ', '<Contact ']
 let previous = -1
 for (const tag of order) {
   const index = app.indexOf(tag)
@@ -72,7 +72,7 @@ const meta: Array<[string, RegExp]> = [
   ['title', /<title>Mohamed Senator<\/title>/],
   ['description', /name="description"/],
   ['theme-color', /name="theme-color"/],
-  ['dark default', /<html lang="en" data-theme="dark">/],
+  ['light default', /<html lang="en" data-theme="light">/],
   ['saved theme', /portfolio-theme/],
   ['og:title', /og:title/],
   ['og:image', /og:image" content="https:\/\/s3nafps\.github\.io\/og\.png"/],
@@ -101,4 +101,11 @@ for (const dir of mediaDirs) {
   }
 }
 
+
+
+for (const mode of ['day', 'night']) assert.ok(exists(`public/desk/${mode}.webp`))
+const hero = read('src/sections/Hero.tsx')
+for (const slug of ['adhealthcheck', 'vps-platform', 'trackr']) {
+  assert.ok(hero.includes(`#project-${slug}`))
+}
 console.log('structure check passed')

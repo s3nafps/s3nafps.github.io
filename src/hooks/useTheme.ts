@@ -4,16 +4,12 @@ import { flushSync } from 'react-dom'
 export type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'portfolio-theme'
-const THEME_COLORS: Record<Theme, string> = { dark: '#141311', light: '#f3efe6' }
+const THEME_COLORS: Record<Theme, string> = { dark: '#102338', light: '#b7eddd' }
 
 function readInitialTheme(): Theme {
   const fromDom = document.documentElement.dataset.theme
   if (fromDom === 'light' || fromDom === 'dark') return fromDom
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'
-  } catch {
-    return 'dark'
-  }
+  return 'light'
 }
 
 function applyTheme(theme: Theme) {
@@ -26,7 +22,7 @@ type ViewTransitionDocument = Document & {
 }
 
 /**
- * Dark by default, remembered in localStorage. Toggling uses a circular
+ * Light by default, remembered in localStorage. Toggling uses a circular
  * View Transition reveal from the click point where the browser supports it.
  */
 export function useTheme() {

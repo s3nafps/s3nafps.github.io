@@ -1,96 +1,69 @@
-/* Runbook palette. Dark is the default; [data-theme='light'] is warm paper.
-   One accent (signal amber). No gradient identity, no glow. */
+@font-face {
+  font-family: Jersey;
+  src: url('/fonts/jersey.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
+  --bg: #102338;
+  --bg-elev: #162e46;
+  --surface: #1b364f;
+  --surface-2: #24435c;
+  --surface-3: #30516b;
+  --ink: #edfff6;
+  --ink-2: #d1ede7;
+  --muted: #adccc9;
+  --accent: #ffcf81;
+  --green: #80e7bd;
+  --red: #ff907d;
+  --amber: #ffd084;
+  --cyan: #86dce0;
+  --code-bg: #091c30;
 
-  --bg: #141311;
-  --bg-elev: #1c1a16;
-  --surface: #221f1b;
-  --surface-2: #2b2722;
-  --surface-3: #352f28;
-  --line: rgba(244, 239, 230, 0.12);
-  --line-strong: rgba(244, 239, 230, 0.24);
-  --ink: #f4efe6;
-  --ink-2: #ddd4c6;
-  --muted: #a89f91;
-  --faint: #a09585;
-
-  --green: #8fbf9a;
-  --amber: #e8b56a;
-  --red: #e08a78;
-  --cyan: #9bb8b0;
-
-  --accent: #e8b56a;
-  --accent-2: #e8b56a;
-  --accent-ink: #1a140c;
-  /* Flat stand-ins so older rules cannot paint a purple gradient. */
-  --violet: var(--accent);
-  --violet-soft: var(--accent);
-  --indigo: var(--accent);
-  --green-ink: #b7d7bf;
-  --cyan-ink: #c5ddd6;
-  --grad: var(--accent);
-  --grad-strong: var(--accent);
-  --btn-grad: var(--ink);
-  --glow-1: transparent;
-  --glow-2: transparent;
-  --glow-3: transparent;
-  --glass: var(--bg);
-  --glass-strong: var(--bg-elev);
-  --grid-line: transparent;
-  --shadow-lg: none;
-  --shadow-md: none;
-  --noise-opacity: 0.035;
-  --code-bg: #100e0c;
-
-  --font-display: 'Newsreader', 'Iowan Old Style', Palatino, Georgia, serif;
-  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-serif: 'Newsreader', Georgia, serif;
-
-  --radius-xl: 2px;
-  --radius-lg: 2px;
+  --line: color-mix(in srgb, var(--ink) 23%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 55%, transparent);
+  --faint: var(--muted);
+  --accent-ink: var(--bg);
+  --accent-2: var(--accent);
+  --green-ink: var(--green);
+  --cyan-ink: var(--cyan);
+  --font-display: Jersey, monospace;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-serif: var(--font-display);
+  --radius-xl: 4px;
+  --radius-lg: 4px;
   --radius-md: 2px;
   --radius-sm: 2px;
   --radius-pill: 2px;
-
-  --gutter: clamp(18px, 4vw, 48px);
-  --container: 1120px;
-  --section-pad: clamp(72px, 8vw, 108px);
-  --nav-h: 62px;
-
+  --container: 1280px;
+  --gutter: clamp(18px, 3.6vw, 60px);
+  --section-pad: clamp(44px, 6vw, 90px);
+  --nav-h: clamp(64px, 6vw, 84px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 [data-theme='light'] {
   color-scheme: light;
-
-  --bg: #f3efe6;
-  --bg-elev: #faf7f0;
-  --surface: #faf7f0;
-  --surface-2: #e8e2d4;
-  --surface-3: #ddd5c4;
-  --line: rgba(28, 25, 21, 0.12);
-  --line-strong: rgba(28, 25, 21, 0.28);
-  --ink: #1c1915;
-  --ink-2: #3c352c;
-  --muted: #5e564c;
-  --faint: #6d6357;
-
-  --green: #1f6b3a;
-  --amber: #8a4b08;
-  --red: #9a3412;
-  --cyan: #3d5c56;
-
-  --accent: #8a4b08;
-  --accent-2: #8a4b08;
-  --accent-ink: #faf7f0;
-  --green-ink: #14532d;
-  --cyan-ink: #1f3d38;
-  --btn-grad: var(--ink);
-  --glass: var(--bg);
-  --glass-strong: var(--bg-elev);
-  --noise-opacity: 0.04;
-  --code-bg: #1c1915;
+  --bg: #b7eddd;
+  --bg-elev: #d7f7eb;
+  --surface: #e9fff6;
+  --surface-2: #a8e1d0;
+  --surface-3: #90d1c3;
+  --ink: #0b2039;
+  --ink-2: #163349;
+  --muted: #335459;
+  --accent: #953320;
+  --green: #0c644b;
+  --amber: #85430c;
+  --red: #972a23;
+  --cyan: #075866;
 }

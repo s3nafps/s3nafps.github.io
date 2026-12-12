@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Download, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../data/profile.ts'
 import { useMediaQuery } from '../hooks/useMediaQuery.ts'
 import { useScrollSpy } from '../hooks/useScrollSpy.ts'
@@ -10,9 +10,9 @@ import { EASE_OUT } from './motion/ease.ts'
 import './nav.css'
 
 const NAV_ITEMS = [
-  { id: 'capabilities', label: 'Capabilities' },
-  { id: 'apis', label: 'APIs' },
   { id: 'projects', label: 'Projects' },
+  { id: 'apis', label: 'APIs' },
+  { id: 'capabilities', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const
@@ -95,12 +95,9 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
         transition={{ duration: 0.6, ease: EASE_OUT }}
       >
         <nav className="nav-inner container" aria-label="Primary">
-          <a className="nav-brand" href="#top">
-            <span className="nav-mark" aria-hidden="true">{profile.initials}</span>
-            <span className="nav-brand-text">
-              {profile.name}
-              <span>{profile.location}</span>
-            </span>
+          <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>
+            <img src="/favicon.svg" width="34" height="34" alt="" />
+            <span className="nav-brand-text">{profile.name}</span>
             <span className="sr-only">, back to top</span>
           </a>
 
@@ -108,9 +105,6 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
-                  {active === item.id ? (
-                    <motion.span className="nav-pill" layoutId="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
-                  ) : null}
                   <span className="nav-link-label">{item.label}</span>
                 </a>
               </li>
@@ -137,9 +131,8 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
                 </motion.span>
               </AnimatePresence>
             </button>
-            <a className="btn btn-ghost btn-sm nav-cv" href={profile.links.cv} download>
-              <Download size={15} aria-hidden="true" />
-              CV
+            <a className="nav-cv" href={profile.links.cv} download>
+              CV <ArrowUpRight size={20} aria-hidden="true" />
             </a>
             <button
               ref={menuButtonRef}
