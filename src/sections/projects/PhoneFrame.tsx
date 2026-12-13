@@ -15,7 +15,6 @@ export function PhoneFrame({ children, className = '', screenId, live }: PhoneFr
       <div className="proj-phone-bezel">
         <div className="proj-phone-screen" id={screenId} aria-live={live}>
           {children}
-          <span className="proj-phone-cam" aria-hidden="true" />
           <span className="proj-phone-glare" aria-hidden="true" />
         </div>
       </div>

@@ -13,8 +13,13 @@
 }
 
 /* Stage: the center phone sits in flow; side phones are stacked behind it and fanned out. */
+.proj-fan-groups { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.proj-fan-groups button { min-height: 44px; font-size: .9rem; font-weight: 650; border-bottom: 2px solid transparent; }
+.proj-fan-groups button:is(:hover, [aria-pressed='true']) { color: var(--accent); border-color: currentColor; }
+.proj-fan-note a { text-decoration: underline; }
 .proj-fan-stage { position: relative; display: grid; justify-items: center; width: 100%; padding-block: 34px 46px; }
 .proj-fan-slot { width: var(--phone-w); }
+.proj-fan-full { display: block; cursor: zoom-in; }
 .proj-fan-slot--center { position: relative; z-index: 3; }
 .proj-fan-slot--side {
   position: absolute; top: 34px; left: 50%; z-index: 1;
@@ -57,17 +62,11 @@
   background: #050608; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 .proj-phone-screen {
-  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 640 / 1300;
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 480 / 1060;
   border-radius: calc(var(--radius) - var(--rim) - var(--bezel));
   background: #0a0a0a;
 }
 .proj-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.proj-phone-cam {
-  position: absolute; z-index: 3; top: calc(var(--phone-w) * 0.03); left: 50%;
-  width: calc(var(--phone-w) * 0.04); aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
-  background: radial-gradient(circle at 36% 36%, #4a5468 0 10%, #0d1016 32%, #000 72%);
-  box-shadow: 0 0 0 1.5px #000, 0 0 0 2.5px rgba(255, 255, 255, 0.05);
-}
 .proj-phone-glare {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:

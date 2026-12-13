@@ -80,5 +80,5 @@ export type RepoProject = {
 export type AppProject = RepoProject & {
   release: string
   features: Array<{ title: string; copy: string }>
-  screenshots: Array<{ src: string; alt: string }>
+  screenshots: Array<{ src: string; thumbnail: string; alt: string }>
 }

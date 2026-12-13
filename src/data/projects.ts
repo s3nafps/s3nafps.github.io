@@ -1,6 +1,10 @@
 import type { AppProject, RepoProject } from './types.ts'
 
-const screenshot = (name: string, alt: string) => ({ src: `/previews/trackr/${name}.webp`, alt })
+const screenshot = (name: string, alt: string) => ({
+  src: `/previews/trackr/${name}.webp`,
+  thumbnail: `/previews/trackr/thumbs/${name}.webp`,
+  alt,
+})
 
 export const trackrVersion = 'v2.0.0'
 
@@ -78,16 +82,15 @@ export function localizedTrackr(t: (en: string, fr: string, ar: string) => strin
       },
     ],
     screenshots: [
-      screenshot('friends', t('Friends’ activity and shared watchlists', 'Activité des amis et listes communes', 'نشاط الأصدقاء وقوائم المشاهدة المشتركة')),
-      screenshot('friend_profile', t('A friend’s profile and Watch Together', 'Profil d’une amie et sélection commune', 'ملف صديقة وخيارات المشاهدة معًا')),
-      screenshot('home', t('Upcoming episodes and new films', 'Épisodes à venir et nouveaux films', 'الحلقات القادمة والأفلام الجديدة')),
-      screenshot('search', t('Search by title, type or genre', 'Recherche par titre, type ou genre', 'البحث بالعنوان أو النوع أو التصنيف')),
-      screenshot('detail', t('Dune: Part Two details and trailer', 'Fiche et bande-annonce de Dune, deuxième partie', 'تفاصيل فيلم ديون الجزء الثاني وإعلانه')),
-      screenshot('detail_airing', t('Next episode of Frieren', 'Prochain épisode de Frieren', 'الحلقة المقبلة من فريرن')),
-      screenshot('caught_up_sheet', t('Caught up on Severance', 'Tous les épisodes disponibles de Severance sont vus', 'اكتملت مشاهدة الحلقات المتاحة من سيفرنس')),
-      screenshot('login', t('Google sign-in screen', 'Connexion avec Google', 'شاشة تسجيل الدخول عبر Google')),
-      screenshot('profile', t('Profile, statistics and year in review', 'Profil, statistiques et bilan annuel', 'الملف الشخصي والإحصائيات وحصيلة العام')),
-      screenshot('mylist', t('Library with episode progress', 'Bibliothèque et progression par épisode', 'المكتبة وتقدّم مشاهدة الحلقات')),
+      screenshot('cinema-home', t('Cinema · Arcane and episodes in progress', 'Cinema · Arcane et épisodes en cours', 'Cinema · آركين والحلقات قيد المشاهدة')),
+      screenshot('cinema-library', t('Cinema · Library in poster view', 'Cinema · Bibliothèque en grille d’affiches', 'Cinema · المكتبة بعرض الملصقات')),
+      screenshot('cinema-detail', t('Cinema · Dune Part Two rating and trailer', 'Cinema · Note et bande-annonce de Dune, deuxième partie', 'Cinema · تقييم فيلم ديون الجزء الثاني وإعلانه')),
+      screenshot('signal-home', t('Signal · Chainsaw Man and what’s up next', 'Signal · Chainsaw Man et séries à suivre', 'Signal · تشينسو مان والمسلسلات التالية')),
+      screenshot('signal-library', t('Signal · Episode progress on each ticket', 'Signal · Progression par épisode sur chaque billet', 'Signal · تقدّم المشاهدة على كل تذكرة')),
+      screenshot('signal-discover', t('Signal · Discover by genre with Blade Runner 2049', 'Signal · Explorer par genre avec Blade Runner 2049', 'Signal · استكشاف حسب النوع مع بليد رانر 2049')),
+      screenshot('cinema-friends', t('Friends’ recommendations, ratings and reactions', 'Recommandations, notes et réactions des amis', 'توصيات الأصدقاء وتقييماتهم وتفاعلاتهم')),
+      screenshot('signal-shared', t('Friday Movie Night · Six films from three friends', 'Soirée ciné du vendredi · Six films proposés par trois amis', 'سهرة الجمعة · ستة أفلام من ثلاثة أصدقاء')),
+      screenshot('cinema-review', t('Year in review · Favorites and monthly viewing', 'Bilan annuel · Favoris et visionnage par mois', 'حصاد العام · المفضلة والمشاهدة حسب الشهر')),
     ],
   }
 }

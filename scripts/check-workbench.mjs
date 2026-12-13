@@ -118,6 +118,18 @@ try {
       assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), lang + ' overflows at ' + width)
     }
   }
+  const fan = page.locator('.proj-fan')
+  await fan.scrollIntoViewIfNeeded()
+  const dots = fan.locator('.proj-dot')
+  assert.equal(await dots.count(), 9)
+  for (const [index, shot] of ['cinema-home', 'signal-home', 'cinema-friends'].entries()) {
+    await fan.locator('.proj-fan-groups button').nth(index).click()
+    assert.equal(await dots.nth(index * 3).getAttribute('aria-pressed'), 'true')
+    const path = '/previews/trackr/' + shot + '.webp'
+    assert.equal(await fan.locator('.proj-fan-full').getAttribute('href'), path)
+    assert.equal(await fan.locator('.proj-fan-caption').getAttribute('href'), path)
+    await fan.locator('.proj-fan-full img[src$="' + shot + '.webp"]').evaluate(image => image.decode())
+  }
   assert.deepEqual(errors, [])
   console.log('Desk, catalog, keyboard, language and visit count checks passed')
 } finally {

@@ -15,6 +15,8 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import re
+import shutil
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -84,8 +86,16 @@ def actor_icons() -> None:
 
 def trackr(repo: Path) -> None:
     print("Trackr screenshots")
-    for shot in sorted((repo / "docs" / "screenshots").glob("*.png")):
-        webp(shot, OUT / "trackr" / f"{shot.stem}.webp", 540, 80)
+    # The README links each original to a separately optimized gallery thumbnail.
+    readme = (repo / "README.md").read_text(encoding="utf-8")
+    names = re.findall(r'href="docs/screenshots/([\w-]+\.webp)"', readme)
+    if not names:
+        raise ValueError("No linked Trackr screenshots found in README.md")
+    for folder in ("", "thumbs"):
+        target = OUT / "trackr" / folder
+        target.mkdir(parents=True, exist_ok=True)
+        for name in names:
+            shutil.copyfile(repo / "docs" / "screenshots" / folder / name, target / name)
 
 
 def adhealthcheck(repo: Path) -> None:

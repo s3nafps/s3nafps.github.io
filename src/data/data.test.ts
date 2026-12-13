@@ -32,9 +32,12 @@ for (const category of actorCategories) {
 
 // Projects
 assert.equal(trackr.repo, 'https://github.com/s3nafps/trackr')
-assert.ok(trackr.screenshots.length >= 3)
+assert.equal(trackr.screenshots.length, 9, 'three README groups of three screenshots')
+assert.equal(new Set(trackr.screenshots.map(shot => shot.src)).size, 9)
 for (const shot of trackr.screenshots) {
   assertPublic(shot.src, 'Trackr screenshot')
+  assertPublic(shot.thumbnail, 'Trackr thumbnail')
+  assert.equal(shot.thumbnail, shot.src.replace('/trackr/', '/trackr/thumbs/'))
   assert.ok(shot.alt.length > 10, 'screenshots have alt text')
 }
 assert.deepEqual(

@@ -21,10 +21,6 @@ import './phones.css'
 
 type Shot = AppProject['screenshots'][number]
 
-function shotSize(shot: Shot) {
-  return { width: 640, height: shot.src.endsWith('caught_up_sheet.webp') ? 1387 : 1300 }
-}
-
 /** Center screen: slides in the direction of travel while crossfading. */
 const slide: Variants = {
   enter: (direction: number) => ({ opacity: 0, x: `${direction * 18}%`, scale: 1.03 }),
@@ -52,9 +48,8 @@ function SideScreen({ shot }: { shot: Shot }) {
       <motion.img
         key={shot.src}
         className="proj-shot"
-        src={shot.src}
+        src={shot.thumbnail}
         alt=""
-        {...shotSize(shot)}
         loading="lazy"
         decoding="async"
         initial={{ opacity: 0 }}
@@ -90,6 +85,11 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
   const prev = shots[(index - 1 + count) % count]
   const next = shots[(index + 1) % count]
   const current = shots[index]
+  const groups = ['Cinema', 'Signal', t('With friends', 'Entre amis', 'مع الأصدقاء')]
+  const select = (slide: number) => {
+    goTo(slide)
+    setUserPaused(true)
+  }
 
   // Warm the cache once the fan is near, so every slide change is instant.
   useEffect(() => {
@@ -98,7 +98,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
     for (const shot of shots) {
       const image = new Image()
       image.decoding = 'async'
-      image.src = shot.src
+      image.src = shot.thumbnail
     }
   }, [inView, shots])
 
@@ -143,6 +143,14 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
+      <div className="proj-fan-groups">
+        {groups.map((label, group) => (
+          <button key={label} type="button" aria-controls={screenId}
+            aria-pressed={Math.floor(index / 3) === group} onClick={() => select(group * 3)}>
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="proj-fan-stage" onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
         <motion.div
           className="proj-fan-slot proj-fan-slot--side proj-fan-slot--left"
@@ -169,15 +177,16 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
         </motion.div>
 
         <motion.div className="proj-fan-slot proj-fan-slot--center" style={reduceMotion ? undefined : { y: centerY }}>
-          <motion.div {...reduceMotion ? {} : rise(0.1)}>
+          <motion.a className="proj-fan-full" href={current.src} target="_blank" rel="noreferrer"
+            aria-label={t('Open full screenshot', 'Agrandir la capture', 'تكبير لقطة الشاشة') + ' · ' + current.alt}
+            {...reduceMotion ? {} : rise(0.1)}>
             <PhoneFrame screenId={screenId} live={running ? 'off' : 'polite'}>
               <AnimatePresence initial={false} custom={direction}>
                 <motion.img
                   key={current.src}
                   className="proj-shot"
-                  src={current.src}
+                  src={current.thumbnail}
                   alt={current.alt}
-                  {...shotSize(current)}
                   loading="lazy"
                   decoding="async"
                   custom={direction}
@@ -188,7 +197,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
                 />
               </AnimatePresence>
             </PhoneFrame>
-          </motion.div>
+          </motion.a>
         </motion.div>
 
         <span className="proj-fan-floor" aria-hidden="true" />
@@ -211,10 +220,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
                 aria-pressed={active}
                 aria-controls={screenId}
                 aria-label={`${t('Screenshot', 'Capture', 'لقطة شاشة')} ${dotIndex + 1}/${count} · ${shot.alt}`}
-                onClick={() => {
-                  goTo(dotIndex)
-                  setUserPaused(true)
-                }}
+                onClick={() => select(dotIndex)}
               >
                 <span className="proj-dot-track">
                   {active && running ? (
@@ -246,11 +252,15 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
           </button>
         )}
       </div>
-      <p className="proj-fan-note">{t(
-        'Android test screens with sample data and placeholder posters.',
-        'Captures des tests Android avec données fictives et affiches masquées.',
-        'لقطات من اختبارات أندرويد ببيانات تجريبية وملصقات مؤقتة.',
-      )}</p>
+      <p className="proj-fan-note">
+        {t('Sample accounts. Artwork from', 'Comptes fictifs. Visuels de', 'حسابات تجريبية. الصور من')}{' '}
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>.{' '}
+        {t(
+          'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+          'Trackr utilise l’API de TMDB. TMDB ne soutient ni ne certifie cette application.',
+          'يستخدم Trackr واجهة TMDB البرمجية دون تأييد أو اعتماد من TMDB.',
+        )}
+      </p>
     </div>
   )
 }
