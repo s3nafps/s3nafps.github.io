@@ -1,0 +1,72 @@
+{
+  "name": "Gulf jobs • Rows for Sheets",
+  "nodes": [
+    {
+      "name": "Start",
+      "id": "dbd3cf61-d007-4745-8078-592c1f828ab5",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get job rows",
+      "id": "dbd5c80c-2f33-47fc-9ea2-0c3e9a40c854",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "url": "https://s3nafps.github.io/apify-data/samples/jobs.json",
+        "options": {}
+      }
+    },
+    {
+      "name": "Rows with application links",
+      "id": "50a59fb1-8ac8-4f4a-8e4a-f2c32ad13c5b",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        220
+      ],
+      "parameters": {
+        "jsCode": "const jobs = $input.all().flatMap(item => Array.isArray(item.json) ? item.json : [item.json]);\nconst unique = new Map();\nfor (const job of jobs) if (job.jobId && job.applyUrl?.startsWith('https://')) unique.set(job.jobId, {json: {jobId:job.jobId,company:job.company,title:job.title,location:job.location,applyUrl:job.applyUrl,checkedAt:job.checkedAt}});\nreturn [...unique.values()];"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get job rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get job rows": {
+      "main": [
+        [
+          {
+            "node": "Rows with application links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

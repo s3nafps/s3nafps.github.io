@@ -112,6 +112,7 @@ export function Apis({ store }: { store: ApifyStoreState }) {
         ) : null}
 
         <div className="apis-cta">
+          <a className="directory-return" href="/apify-data/">{t('Free datasets and guides', 'Jeux de données et guides', 'عينات مجانية وأدلة')}</a>
           <a href="#projects" className="directory-return">↑ {t('Project directory', 'Répertoire des projets', 'دليل المشاريع')}</a>
           <a className="btn btn-primary" href={profile.links.apify} target="_blank" rel="noreferrer">
             {t('Apify Store', 'Boutique Apify', 'متجر Apify')} <ArrowUpRight size={16} aria-hidden="true" />

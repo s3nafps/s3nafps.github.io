@@ -49,7 +49,7 @@ export const terminalScenes: TerminalScene[] = [
     output: [
       { text: 'rendering https://docs.apify.com/actors …', tone: 'muted' },
       { text: '✓ clean Markdown + RAG-ready chunks', tone: 'ok' },
-      { text: '$3 per 1,000 pages · failed pages are free', tone: 'accent' },
+      { text: '$5 per 1,000 successful pages + start fee', tone: 'accent' },
     ],
   },
   {

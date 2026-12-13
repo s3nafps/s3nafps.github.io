@@ -6,4 +6,21 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://s3nafps.github.io/apify-data/ai-ready-webpage-extractor/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/aqar-monitor/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/aqar-scraper/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/ar/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/bilibili-scraper/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/company-why-now-signals/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/doc-to-markdown/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/domain-exposure-intel/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/gcc-employer-job-alerts/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/google-custom-search-api/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/google-trends-bulk-compare/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/guide/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/mena-jobs-aggregator/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/sitemap-intelligence-api/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/webpage-to-json-for-ai-agents/</loc></url>
+  <url><loc>https://s3nafps.github.io/apify-data/youtube-transcripts-for-ai/</loc></url>
 </urlset>

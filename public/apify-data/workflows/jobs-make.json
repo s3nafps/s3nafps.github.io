@@ -1,0 +1,59 @@
+{
+  "name": "Gulf jobs • Read public dataset",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://s3nafps.github.io/apify-data/samples/jobs.json",
+        "method": "get",
+        "headers": [],
+        "qs": [],
+        "parseResponse": true,
+        "followRedirect": true,
+        "rejectUnauthorized": true,
+        "shareCookies": false,
+        "gzip": true,
+        "serializeUrl": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Get public jobs JSON"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "One bundle per job"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "sequential": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
