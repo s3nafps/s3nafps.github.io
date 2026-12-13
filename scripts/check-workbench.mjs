@@ -6,9 +6,12 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 
 try {
-  const page = await browser.newPage({ viewport: { width: 320, height: 740 } })
+  const context = await browser.newContext({ viewport: { width: 320, height: 740 } })
+  const page = await context.newPage()
   page.setDefaultTimeout(5000)
-  await page.route('https://api.apify.com/**', route => route.abort())
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.context().route('https://**/*', route => route.abort())
   await page.goto(process.env.PREVIEW_URL ?? 'http://localhost:4173/')
   await page.locator('[data-status=offline]').waitFor({ state: 'attached' })
   await page.evaluate(() => document.fonts.ready)
@@ -37,7 +40,7 @@ try {
   await page.keyboard.press('Escape')
   await page.keyboard.press('Tab')
   await page.locator('#mobile-menu').waitFor({ state: 'detached' })
-  await focused(page.locator('.intro a'))
+  await focused(page.locator('.intro .portrait'))
 
   const actors = page.locator('.apis-card-open')
   await actors.first().click()
@@ -61,12 +64,62 @@ try {
   await page.locator('.nav-links').waitFor()
   const links = page.locator('.nav-links a')
   assert.ok(await links.evaluateAll(nodes => nodes.length && nodes.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
-  for (const link of await page.locator('.object').all()) {
-    const fragment = await link.getAttribute('href')
-    await link.click()
-    await focused(page.locator(fragment))
+  const modal = page.locator('dialog[open]')
+  for (const key of ['monitors', 'phone', 'server', 'books', 'window', 'tea', 'portrait']) {
+    const button = page.locator('.workbench .' + key + ', .intro .' + key)
+    await button.click()
+    await modal.waitFor()
+    assert.equal(await modal.getAttribute('data-panel'), key)
+    if (key === 'phone') {
+      await modal.getByRole('button', { name: 'Yes', exact: true }).click()
+      await modal.locator('.night-results').click()
+      await modal.getByRole('button', { name: 'Schedule Port Soleil' }).click()
+      await modal.getByRole('button', { name: 'Save time' }).click()
+      assert.match(await modal.locator('.night-party').innerText(), /Port Soleil/)
+    } else if (key === 'window') {
+      for (const [name, scene] of [['Midnight','dark'], ['Afternoon','light'], ['Morning','morning'], ['Sunset','sunset']]) {
+        await modal.getByRole('button', { name }).click()
+        assert.equal(await page.locator('html').getAttribute('data-scene'), scene)
+      }
+      await modal.getByRole('button', { name: 'Rain' }).click()
+    } else if (key === 'server') {
+      await modal.getByText('GCP Landing Zone', { exact: true }).click()
+      await modal.locator('.proj-lz').waitFor()
+    }
+    await page.keyboard.press('Escape')
+    await modal.waitFor({ state: 'detached' })
+    await focused(button)
   }
-  console.log('Workbench navigation, catalog and focus checks passed')
+  await page.keyboard.press('Control+k')
+  const search = modal.locator('input')
+  await focused(search)
+  await search.fill('PowerShell')
+  assert.equal(await modal.locator('.explorer-entry').count(), 1)
+  await page.keyboard.press('Enter')
+  await page.waitForURL('**/#project-adhealthcheck')
+  await focused(page.locator('#project-adhealthcheck'))
+  await page.locator('.nav-tools select').selectOption('ar')
+  await page.reload()
+  await page.locator('html[lang=ar][dir=rtl][data-scene=sunset]').waitFor()
+  assert.equal(await page.evaluate(() => localStorage.getItem('portfolio-visits')), '1')
+  const second = await page.context().newPage()
+  await second.goto(page.url().split('#')[0])
+  await second.locator('.site-footer small').waitFor()
+  assert.equal(await second.evaluate(() => localStorage.getItem('portfolio-visits')), '2')
+  await second.goto(new URL('/404.html', page.url()).href)
+  assert.equal(await second.locator('html').getAttribute('lang'), 'ar')
+  assert.equal(await second.locator('a').getAttribute('href'), '/')
+  await second.close()
+  for (const lang of ['ar', 'fr', 'en']) {
+    await page.locator('.nav-tools select').selectOption(lang)
+    for (const width of [320, 390, 921, 1440]) {
+      await page.setViewportSize({ width, height: 840 })
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), lang + ' overflows at ' + width)
+    }
+  }
+  assert.deepEqual(errors, [])
+  console.log('Desk, catalog, keyboard, language and visit count checks passed')
 } finally {
   await browser.close()
 }

@@ -1,0 +1,49 @@
+html:has(.desk-dialog[open]) { overflow: hidden; }
+.desk-dialog {
+  width: min(620px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--ink);
+  background: var(--bg-elev);
+  border: 3px solid;
+  box-shadow: 6px 6px #0c1e33;
+  overscroll-behavior: contain;
+}
+.desk-dialog[open] { animation: zoom-desk .22s var(--ease-out); }
+.desk-dialog::backdrop { background: #061627b8; }
+@keyframes zoom-desk { from { opacity: .25; transform: scale(.83); } }
+.dialog-shell > header {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: 18px 5px; border-bottom: 2px solid; background: var(--bg);
+}
+.dialog-shell > header h2 { font-size: clamp(27px, 5vw, 38px); }
+:lang(ar) .dialog-shell > header h2 { font-size: 21px; }
+.dialog-body { padding: clamp(14px, 3vw, 26px); }
+.desk-dialog[data-panel=phone] { width: min(410px, 95vw); }
+.explorer label { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.explorer input {
+  background: var(--surface); padding: 8px 12px; border: 1px solid var(--line-strong);
+  color: var(--ink); font: inherit; min-width: 0; flex: 1;
+}
+.explorer-entry {
+  border-bottom: 1px solid var(--line); padding-block: 7px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+}
+.explorer-entry img { width: clamp(55px, 14vw, 88px); }
+.explorer-entry small { display: block; color: var(--muted); }
+.explorer-entry:hover, .quick-links :is(a,button):hover { color: var(--accent); background: var(--surface); }
+.quick-links, .desk-switches { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 15px; margin-top: 16px; }
+.quick-links :is(a,button) { display: inline-flex; align-items: center; min-height: 42px; font-size: .92rem; text-decoration: underline; text-underline-offset: .25em; }
+.scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.scenes img { margin: auto; }
+.scenes button, .desk-switches button {
+  border: 2px solid var(--line); padding: 6px; min-height: 44px; font-weight: 650;
+}
+.desk-switches { margin-block: 12px; gap: 8px; }
+.desk-switches button { display: inline-flex; gap: 8px; align-items: center; padding-inline: 11px; }
+.desk-dialog :is(.scenes,.desk-switches) [aria-pressed=true] { background: var(--bg); border-color: var(--accent); }
+.diagram { container-type: inline-size; margin-bottom: 12px; }
+.tea-time, .bio { display: grid; justify-items: center; text-align: center; gap: 15px; }
+.bio h3 { font-size: 38px; }
+.bio .quick-links { justify-content: center; }

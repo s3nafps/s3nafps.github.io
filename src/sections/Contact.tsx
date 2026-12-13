@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Clock, Copy, Download, Github, Linkedin, MapPin, Webhook, type LucideIcon } from 'lucide-react'
 import { profile } from '../data/profile.ts'
 import { EASE_OUT } from '../components/motion/ease.ts'
+import { useLang } from '../i18n.ts'
 import './contact.css'
 
 type ContactLink = { label: string; detail: string; href: string; icon: LucideIcon; download?: boolean }
@@ -17,20 +18,18 @@ const LINKS: ContactLink[] = [
   { label: 'Download CV', detail: 'PDF', href: profile.links.cv, icon: Download, download: true },
 ]
 
-// Algiers runs on CET (UTC+1) all year.
-const localTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit' })
-
 export function Contact() {
+  const { t } = useLang()
   const emailRef = useRef<HTMLSpanElement>(null)
 
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container contact-inner">
-        <p className="contact-status">{profile.status}</p>
-        <h2 id="contact-title" className="section-title contact-title"><PixelIcon name="mail" />Contact</h2>
+        <p className="contact-status">{t(profile.status, 'Disponible pour un poste en administration systèmes ou cloud', 'متاح للعمل في إدارة الأنظمة والحوسبة السحابية')}</p>
+        <h2 id="contact-title" className="section-title contact-title"><PixelIcon name="mail" />{t('Contact', 'Contact', 'تواصل معي')}</h2>
         <div className="contact-email-row">
           <a className="contact-email" href={`mailto:${profile.email}`}>
-            <span ref={emailRef} className="contact-email-text">{profile.email}</span>
+            <span ref={emailRef} className="contact-email-text" dir="ltr">{profile.email}</span>
             <ArrowUpRight className="contact-email-arrow" size={28} strokeWidth={1.75} aria-hidden="true" />
           </a>
           <CopyEmail email={profile.email} fallbackTarget={emailRef} />
@@ -41,7 +40,7 @@ export function Contact() {
           ))}
         </ul>
         <div className="contact-meta">
-          <span><MapPin size={14} aria-hidden="true" /> {profile.location}</span>
+          <span><MapPin size={14} aria-hidden="true" /> {t(profile.location, 'Alger, Algérie', 'الجزائر العاصمة، الجزائر')}</span>
           <LocalTime />
         </div>
       </div>
@@ -51,6 +50,7 @@ export function Contact() {
 }
 
 function LinkTile({ link }: { link: ContactLink }) {
+  const { t } = useLang()
   const Icon = link.icon
   const external = !link.download
   return (
@@ -65,15 +65,15 @@ function LinkTile({ link }: { link: ContactLink }) {
         <Icon size={18} aria-hidden="true" />
       </span>
       <span className="contact-link-text">
-        <span className="contact-link-label">{link.label}</span>
-        <span className="contact-link-detail">{link.detail}</span>
+        <span className="contact-link-label">{link.download ? t(link.label, 'Télécharger le CV', 'تحميل السيرة الذاتية') : link.label}</span>
+        <span className="contact-link-detail"><bdi dir="ltr">{link.detail}</bdi></span>
       </span>
       {external ? (
         <ArrowUpRight className="contact-link-arrow" size={17} aria-hidden="true" />
       ) : (
         <Download className="contact-link-arrow contact-link-arrow--down" size={16} aria-hidden="true" />
       )}
-      {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+      {external ? <span className="sr-only"> ({t('opens in a new tab', 's’ouvre dans un nouvel onglet', 'يفتح في علامة تبويب جديدة')})</span> : null}
     </a>
   )
 }
@@ -82,6 +82,7 @@ type CopyState = 'idle' | 'copied' | 'failed'
 
 /** Copies the address; if the clipboard is unavailable, selects it and explains how to copy by hand. */
 function CopyEmail({ email, fallbackTarget }: { email: string; fallbackTarget: RefObject<HTMLElement | null> }) {
+  const { t } = useLang()
   const [state, setState] = useState<CopyState>('idle')
   const timer = useRef<number | undefined>(undefined)
 
@@ -106,10 +107,13 @@ function CopyEmail({ email, fallbackTarget }: { email: string; fallbackTarget: R
   }
 
   // Touch screens have no copy shortcut to point at.
+  const shortcut = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C'
   const hint = window.matchMedia('(pointer: coarse)').matches
-    ? 'long-press to copy'
-    : `press ${/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C'} to copy`
-  const message = state === 'copied' ? 'Email copied to clipboard' : state === 'failed' ? `Selected, ${hint}` : ''
+    ? t('Selected, long-press to copy', 'Adresse sélectionnée. Appuyez longuement pour la copier.', 'تم تحديد العنوان. اضغط مطولًا لنسخه.')
+    : t(`Selected, press ${shortcut} to copy`, `Adresse sélectionnée. Appuyez sur ${shortcut} pour la copier.`, `تم تحديد العنوان. اضغط على \u2066${shortcut}\u2069 لنسخه.`)
+  const message = state === 'copied'
+    ? t('Email copied to clipboard', 'Adresse copiée dans le presse-papiers', 'تم نسخ عنوان البريد الإلكتروني إلى الحافظة')
+    : state === 'failed' ? hint : ''
 
   return (
     <span className="contact-copy-wrap">
@@ -127,7 +131,7 @@ function CopyEmail({ email, fallbackTarget }: { email: string; fallbackTarget: R
             </motion.span>
           </AnimatePresence>
         </span>
-        {state === 'copied' ? 'Copied' : 'Copy email'}
+        {state === 'copied' ? t('Copied', 'Copiée', 'تم النسخ') : t('Copy email', 'Copier l’adresse', 'نسخ البريد الإلكتروني')}
       </button>
 
       <AnimatePresence>
@@ -155,7 +159,11 @@ function CopyEmail({ email, fallbackTarget }: { email: string; fallbackTarget: R
 }
 
 function LocalTime() {
+  const { t } = useLang()
   const [now, setNow] = useState(() => new Date())
+  const localTime = new Intl.DateTimeFormat(t('en-GB', 'fr-FR', 'ar-DZ'), {
+    timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  })
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 30_000)
@@ -165,7 +173,7 @@ function LocalTime() {
   return (
     <span>
       <Clock size={14} aria-hidden="true" />
-      <time dateTime={now.toISOString()}>{localTime.format(now)}</time> local time
+      <time dateTime={now.toISOString()} dir="ltr">{localTime.format(now)}</time> {t('local time', 'heure locale', 'بالتوقيت المحلي')}
     </span>
   )
 }

@@ -1,3 +1,4 @@
+import { useLang } from '../../i18n.ts'
 import { useRef, type CSSProperties } from 'react'
 import { useInView } from 'motion/react'
 import { VPS_EDGE, VPS_SERVICES } from './content.ts'
@@ -14,12 +15,25 @@ type ServiceProps = {
 }
 
 function Service({ service, step, edge = false }: ServiceProps) {
+  const { t } = useLang()
+  const roles: Record<string, [string, string]> = {
+    caddy: ['proxy inverse · TLS', 'وكيل عكسي · TLS'],
+    'uptime-kuma': ['disponibilité', 'التوافر'],
+    prometheus: ['métriques', 'المقاييس'],
+    alertmanager: ['alertes', 'التنبيهات'],
+    grafana: ['tableaux de bord', 'لوحات المتابعة'],
+    loki: ['journaux', 'السجلات'],
+    alloy: ['collecteur', 'جمع البيانات'],
+    'node-exporter': ['métriques hôte', 'مقاييس الخادم'],
+    cadvisor: ['conteneurs', 'مقاييس الحاويات'],
+    'blackbox-exporter': ['sondes', 'الفحوصات'],
+  }
   const Tag = edge ? 'div' : 'li'
   return (
     <Tag className={`proj-svc${edge ? ' proj-svc--edge' : ''}`} style={{ '--step': step } as CSSProperties}>
       <span className="proj-svc-dot" />
       <span className="proj-svc-name">{service.name}</span>
-      <span className="proj-svc-role">{service.role}</span>
+      <span className="proj-svc-role">{t(service.role, ...roles[service.name])}</span>
     </Tag>
   )
 }
@@ -29,6 +43,7 @@ function Service({ service, step, edge = false }: ServiceProps) {
  * the rest run behind it. Dots boot one by one, then a health wave ripples across.
  */
 export function ServiceBoard() {
+  const { t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const booted = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
   const active = useInView(ref)
@@ -46,7 +61,7 @@ export function ServiceBoard() {
           <span className="proj-board-title">
             <span className="proj-board-glyph" /> docker compose
           </span>
-          <span className="proj-board-count">{total} services</span>
+          <span className="proj-board-count">{total} {t('services', 'services', 'خدمات')}</span>
         </div>
 
         <div className="proj-board-edge">
@@ -59,7 +74,7 @@ export function ServiceBoard() {
         </div>
 
         <p className="proj-board-zone">
-          <span>internal</span>
+          <span>{t('internal', 'interne', 'داخلي')}</span>
         </p>
 
         <ul className="proj-board-grid">
@@ -73,8 +88,8 @@ export function ServiceBoard() {
         </ul>
       </div>
       <figcaption className="sr-only">
-        Illustration of the {total} services: {VPS_EDGE.name} is the only one published, on ports 80 and 443, in front
-        of {VPS_SERVICES.map((service) => service.name).join(', ')}.
+        {t('Only Caddy exposes ports 80 and 443. Internal services include', 'Seul Caddy expose les ports 80 et 443. Services internes', 'ينشر Caddy وحده المنفذين 80 و443. من الخدمات الداخلية')}
+        {' '}{VPS_SERVICES.map((service) => service.name).join(', ')}.
       </figcaption>
     </figure>
   )

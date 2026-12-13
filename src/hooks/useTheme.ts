@@ -1,68 +1,47 @@
-import { useCallback, useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
-export type Theme = 'dark' | 'light'
+export const scenes = {
+  morning: { image: '/desk/morning.webp', color: '#ffebcf' },
+  light: { image: '/desk/day.webp', color: '#b7eddd' },
+  sunset: { image: '/desk/sunset.webp', color: '#ffc19e' },
+  dark: { image: '/desk/night.webp', color: '#102338' },
+}
+export type Theme = keyof typeof scenes
+type Preference = Theme | 'auto'
 
-const STORAGE_KEY = 'portfolio-theme'
-const THEME_COLORS: Record<Theme, string> = { dark: '#102338', light: '#b7eddd' }
-
-function readInitialTheme(): Theme {
-  const fromDom = document.documentElement.dataset.theme
-  if (fromDom === 'light' || fromDom === 'dark') return fromDom
-  return 'light'
+function localScene(): Theme {
+  const hour = Number(new Intl.DateTimeFormat('en', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Africa/Algiers' }).format())
+  if (hour < 6 || hour >= 20) return 'dark'
+  if (hour < 11) return 'morning'
+  return hour < 17 ? 'light' : 'sunset'
 }
 
-function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme])
+function readPreference(): Preference {
+  try {
+    const saved = localStorage.getItem('portfolio-theme')
+    if (saved && Object.hasOwn(scenes, saved)) return saved as Theme
+  } catch { /* No persistent storage. */ }
+  return 'auto'
 }
 
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { ready: Promise<void> }
-}
-
-/**
- * Light by default, remembered in localStorage. Toggling uses a circular
- * View Transition reveal from the click point where the browser supports it.
- */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(readInitialTheme)
-
+  const [preference, setPreference] = useState(readPreference)
+  const [current, setCurrent] = useState(localScene)
+  const theme = preference === 'auto' ? current : preference
   useEffect(() => {
-    applyTheme(theme)
-    try {
-      localStorage.setItem(STORAGE_KEY, theme)
-    } catch {
-      // Storage can be unavailable (private mode); the toggle still works for this visit.
+    const refresh = () => setCurrent(localScene())
+    const timer = window.setInterval(refresh, 60000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
     }
-  }, [theme])
-
-  const toggle = useCallback((origin?: { x: number; y: number }) => {
-    const next: Theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
-    const doc = document as ViewTransitionDocument
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (!doc.startViewTransition || reduceMotion) {
-      setTheme(next)
-      return
-    }
-
-    const x = origin?.x ?? window.innerWidth - 40
-    const y = origin?.y ?? 40
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
-    const transition = doc.startViewTransition(() => {
-      flushSync(() => setTheme(next))
-      applyTheme(next)
-    })
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
-        )
-      })
-      .catch(() => {})
   }, [])
-
-  return { theme, toggle }
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'
+    document.documentElement.dataset.scene = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', scenes[theme].color)
+    try { localStorage.setItem('portfolio-theme', preference) } catch { /* session only */ }
+  }, [theme, preference])
+  return { theme, preference, setPreference }
 }

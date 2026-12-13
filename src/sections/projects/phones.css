@@ -1,19 +1,19 @@
 /* Trackr phone fan: CSS-built devices with carousel controls.
    The devices themselves are always dark, in both themes. */
 .proj-fan {
-  --phone-w: clamp(196px, 19.5vw, 272px);
-  --fan-offset: 58%;
+  --phone-w: clamp(156px, 17.5vw, 246px);
+  --fan-offset: 49%;
   --side-scale: 0.84;
   --phone-shadow: 0 54px 80px -34px rgba(0, 0, 0, 0.85), 0 26px 40px -26px rgba(0, 0, 0, 0.7);
   position: relative; isolation: isolate;
-  display: grid; justify-items: center; min-width: 0;
+  display: grid; justify-items: center; min-width: 0; overflow-x: clip;
 }
 [data-theme='light'] .proj-fan {
   --phone-shadow: 0 54px 70px -36px rgba(30, 27, 75, 0.5), 0 24px 34px -26px rgba(30, 27, 75, 0.35);
 }
 
 /* Stage: the center phone sits in flow; side phones are stacked behind it and fanned out. */
-.proj-fan-stage { position: relative; display: grid; justify-items: center; width: 100%; padding-block: 34px 30px; }
+.proj-fan-stage { position: relative; display: grid; justify-items: center; width: 100%; padding-block: 34px 46px; }
 .proj-fan-slot { width: var(--phone-w); }
 .proj-fan-slot--center { position: relative; z-index: 3; }
 .proj-fan-slot--side {
@@ -29,7 +29,7 @@
 .proj-fan[data-motion='reduced'] .proj-fan-slot--right { rotate: 9deg; }
 
 .proj-fan-floor {
-  position: absolute; left: 50%; bottom: 8px; z-index: 0; width: calc(var(--phone-w) * 2.3); height: 46px;
+  position: absolute; left: 50%; bottom: 8px; z-index: 0; width: min(100%, calc(var(--phone-w) * 2.3)); height: 46px;
   translate: -50% 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
 }
@@ -57,11 +57,11 @@
   background: #050608; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 .proj-phone-screen {
-  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 540 / 1097;
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 640 / 1300;
   border-radius: calc(var(--radius) - var(--rim) - var(--bezel));
-  background: var(--trackr-ink);
+  background: #0a0a0a;
 }
-.proj-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.proj-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .proj-phone-cam {
   position: absolute; z-index: 3; top: calc(var(--phone-w) * 0.03); left: 50%;
   width: calc(var(--phone-w) * 0.04); aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
@@ -86,7 +86,7 @@
   background: var(--bg);
 }
 .proj-dots { display: flex; align-items: center; }
-.proj-dot { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border-radius: var(--radius-pill); }
+.proj-dot { display: grid; place-items: center; width: clamp(25px, 3.6vw, 44px); height: 44px; padding: 0; border-radius: var(--radius-pill); }
 /* Resting dots stay above 3:1 against the control bar. */
 .proj-dot-track {
   display: block; width: 7px; height: 7px; overflow: hidden; border-radius: var(--radius-pill);
@@ -94,7 +94,7 @@
   transition: width 0.5s var(--ease-out), background-color 0.3s;
 }
 .proj-dot:hover .proj-dot-track { background: color-mix(in srgb, var(--ink) 75%, transparent); }
-.proj-dot[aria-pressed='true'] .proj-dot-track { width: 30px; background: var(--line-strong); }
+.proj-dot[aria-pressed='true'] .proj-dot-track { width: 22px; background: var(--line-strong); }
 .proj-dot-fill {
   display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 50%;
   background: var(--accent);
@@ -105,9 +105,18 @@
 }
 .proj-fan-toggle:hover { color: var(--ink); border-color: var(--line-strong); background: var(--surface-2); }
 
-@media (max-width: 960px) {
-  .proj-fan { --phone-w: min(236px, 60vw); --fan-offset: 52%; --side-scale: 0.8; }
+.proj-fan-caption, .proj-fan-note { text-align: center; text-wrap: balance; font-size: .9rem; }
+.proj-fan-caption {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  text-decoration: underline; text-underline-offset: .2em;
 }
-@media (prefers-reduced-motion: reduce) {
-  .proj-fan-glow span { animation: none; }
+.proj-fan-caption svg { flex: none; }
+.proj-fan-caption:hover { color: var(--accent); }
+.proj-fan-note { margin-top: 10px; color: var(--muted); font-size: .81rem; }
+@media (max-width: 800px) {
+  .proj-fan { --phone-w: min(244px, 42vw); --fan-offset: 34%; --side-scale: .8; }
+  .proj-dot { width: clamp(24px, 7.4vw, 44px); }
+}
+@media (max-width: 340px) {
+  .proj-fan-toggle { width: 40px; }
 }

@@ -8,7 +8,7 @@ const exists = (path: string) => existsSync(new URL(path, root))
 
 // Page structure: sections render in the approved order
 const app = read('src/App.tsx')
-const order = ['<Hero ', '<Projects ', '<Apis ', '<Capabilities ', '<Stack ', '<Experience ', '<Contact ']
+const order = ['<Hero ', '<Projects ', '<Apis ', '<Activity ', '<Capabilities ', '<Stack ', '<Experience ', '<Contact ']
 let previous = -1
 for (const tag of order) {
   const index = app.indexOf(tag)
@@ -23,6 +23,8 @@ const sectionIds: Array<[string, string]> = [
   ['src/sections/Hero.tsx', 'top'],
   ['src/sections/Capabilities.tsx', 'capabilities'],
   ['src/sections/Apis.tsx', 'apis'],
+  ['src/sections/Activity.tsx', 'activity'],
+  ['src/sections/Experience.tsx', 'education'],
   ['src/sections/Projects.tsx', 'projects'],
   ['src/sections/Experience.tsx', 'experience'],
   ['src/sections/Contact.tsx', 'contact'],
@@ -89,7 +91,7 @@ const meta: Array<[string, RegExp]> = [
 for (const [name, pattern] of meta) assert.match(html, pattern, `${name} must exist in index.html`)
 
 // Public files
-for (const file of ['robots.txt', 'sitemap.xml', 'og.png', 'favicon.svg', 'llms.txt', 'Mohamed_Senator_Master_CV.pdf']) {
+for (const file of ['404.html', 'robots.txt', 'sitemap.xml', 'og.png', 'favicon.svg', 'llms.txt', 'Mohamed_Senator_Master_CV.pdf']) {
   assert.ok(exists(`public/${file}`), `public/${file} must exist`)
 }
 // Apify Store READMEs link to these files: they must never move.
@@ -101,14 +103,18 @@ for (const dir of mediaDirs) {
   }
 }
 
-for (const mode of ['day', 'night']) assert.ok(exists(`public/desk/${mode}.webp`))
+for (const asset of ['day', 'night', 'morning', 'sunset', 'monitor', 'server', 'cloud', 'cinema', 'factory', 'cat', 'portrait']) {
+  assert.ok(exists(`public/desk/${asset}.webp`), asset + ' is missing')
+}
 const hero = read('src/sections/Hero.tsx')
-for (const slug of ['adhealthcheck', 'vps-platform', 'trackr']) {
-  assert.ok(hero.includes(`#project-${slug}`))
+const dialog = read('src/sections/DeskDialog.tsx')
+for (const key of ['monitors', 'phone', 'server', 'window', 'books', 'tea', 'portrait']) {
+  assert.ok(hero.includes("'" + key + "'") && dialog.includes("panel === '" + key + "'"), 'Interactive desk object ' + key)
 }
 const directory = read('src/sections/Projects.tsx')
-assert.ok(directory.includes('Project directory') && directory.includes('#apis'), 'Directory must include the API catalog')
-assert.ok(directory.includes('#project-'), 'Directory must link to project articles')
+const catalog = read('src/sections/projects/directory.ts')
+assert.ok(directory.includes('Project directory') && catalog.includes('#apis'), 'Directory must include the API catalog')
+assert.ok(directory.includes('href={project.href}') && catalog.includes('#project-'), 'Directory must link to project articles')
 assert.ok(read('src/sections/apis/ActorGrid.tsx').includes('apis-list'), 'Use the compact API list')
 assert.ok(read('src/components/Footer.tsx').includes('Back to the desk'))
 console.log('structure check passed')

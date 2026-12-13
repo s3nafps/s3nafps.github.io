@@ -1,4 +1,17 @@
-.apis .section-lead { max-width: 68ch; margin-bottom: 30px; }
+.apis-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: center;
+  margin-bottom: 30px;
+}
+.apis-intro img { width: 100%; image-rendering: pixelated; }
+.apis-case { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.5; margin-top: 18px; }
+.apis .section-lead { max-width: 68ch; }
+@media (max-width: 760px) {
+  .apis-intro { grid-template-columns: 1fr; }
+  .apis-intro img { width: min(100%, 400px); justify-self: center; }
+}
 .apis-toolbar, .apis-cta {
   display: flex;
   flex-wrap: wrap;

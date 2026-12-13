@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { Check, Copy, MousePointerClick, SquareTerminal } from 'lucide-react'
+import { useLang } from '../../i18n.ts'
 import { EASE_OUT } from '../../components/motion/ease.ts'
 import type { Snippets } from '../../lib/apify.ts'
 import { highlight } from './highlight.ts'
@@ -9,15 +10,9 @@ import './api-panel.css'
 
 type CopyState = 'idle' | 'copied' | 'selected'
 
-const COPY_LABEL: Record<CopyState, string> = { idle: 'Copy', copied: 'Copied', selected: 'Selected' }
-const COPY_ANNOUNCE: Record<CopyState, string> = {
-  idle: '',
-  copied: 'Code copied to clipboard.',
-  selected: 'Clipboard unavailable. The code is selected: press Ctrl+C or Cmd+C to copy it.',
-}
-
 /** cURL / JavaScript / Python / MCP examples for one Actor, with copy-to-clipboard. */
 export function ApiPanel({ snippets, slug }: { snippets: Snippets; slug: string }) {
+  const { t } = useLang()
   const baseId = useId()
   const [tab, setTab] = useState<keyof Snippets>('curl')
   const [copyState, setCopyState] = useState<CopyState>('idle')
@@ -60,6 +55,21 @@ export function ApiPanel({ snippets, slug }: { snippets: Snippets; slug: string 
     }
   }
 
+  const example = SNIPPET_TABS.find(item => item.id === tab)?.label
+  const copyLabel = {
+    idle: t('Copy', 'Copier', 'نسخ'),
+    copied: t('Copied', 'Copié', 'تم النسخ'),
+    selected: t('Selected', 'Sélectionné', 'تم التحديد'),
+  }
+  const announcement = {
+    idle: '',
+    copied: t('Code copied to clipboard.', 'Code copié dans le presse-papiers.', 'نُسخ الكود إلى الحافظة.'),
+    selected: t(
+      'Clipboard unavailable. The code is selected. Press Ctrl+C or Cmd+C to copy it.',
+      'Presse-papiers indisponible. Le code est sélectionné. Appuyez sur Ctrl+C ou Cmd+C pour le copier.',
+      'الحافظة غير متاحة. تم تحديد الكود. اضغط على Ctrl+C أو Cmd+C لنسخه.',
+    ),
+  }
   const panelId = `${baseId}-panel`
   const tabId = (id: string) => `${baseId}-tab-${id}`
 
@@ -67,14 +77,14 @@ export function ApiPanel({ snippets, slug }: { snippets: Snippets; slug: string 
     <section className="apis-api" aria-labelledby={`${baseId}-title`}>
       <div className="apis-api-head">
         <h3 id={`${baseId}-title`} className="apis-api-title">
-          <SquareTerminal size={16} aria-hidden="true" /> Call it as an API
+          <SquareTerminal size={16} aria-hidden="true" /> {t('Call it as an API', 'Appeler l’API', 'استدعاء الواجهة')}
         </h3>
       </div>
 
-      <div className="apis-code">
+      <div className="apis-code" dir="ltr">
         <div className="apis-code-bar">
           <LayoutGroup id={`apis-tabs-${slug}`}>
-            <div className="apis-tabs" role="tablist" aria-label="Example language" onKeyDown={onTabKeyDown}>
+            <div className="apis-tabs" role="tablist" aria-label={t('Example language', 'Langage de l’exemple', 'لغة المثال')} onKeyDown={onTabKeyDown}>
               {SNIPPET_TABS.map((item, index) => {
                 const active = item.id === tab
                 return (
@@ -119,8 +129,8 @@ export function ApiPanel({ snippets, slug }: { snippets: Snippets; slug: string 
                 )}
               </motion.span>
             </AnimatePresence>
-            <span className="apis-copy-label">{COPY_LABEL[copyState]}</span>
-            <span className="sr-only"> {SNIPPET_TABS.find((item) => item.id === tab)?.label} example</span>
+            <span className="apis-copy-label">{copyLabel[copyState]}</span>
+            <span className="sr-only"> {t(`${example} example`, `l’exemple ${example}`, `مثال ${example}`)}</span>
           </button>
         </div>
 
@@ -156,14 +166,15 @@ export function ApiPanel({ snippets, slug }: { snippets: Snippets; slug: string 
       </div>
 
       <p className="apis-api-note">
-        Set <code>APIFY_TOKEN</code> to the API token from a{' '}
+        {t('Set', 'Attribuez à', 'اضبط')} <code dir="ltr">APIFY_TOKEN</code>{' '}
+        {t('to the API token from a', 'le jeton d’API de votre', 'على رمز الواجهة من')}{' '}
         <a href="https://console.apify.com/sign-up" target="_blank" rel="noreferrer">
-          free Apify account
+          {t('free Apify account', 'compte Apify gratuit', 'حساب Apify المجاني')}
         </a>
-        . MCP clients can sign in with OAuth instead.
+        {t('. MCP clients can sign in with OAuth instead.', '. Les clients MCP peuvent aussi se connecter avec OAuth.', '. يمكن لعملاء MCP تسجيل الدخول عبر OAuth أيضًا.')}
       </p>
       <p className="sr-only" aria-live="polite">
-        {COPY_ANNOUNCE[copyState]}
+        {announcement[copyState]}
       </p>
     </section>
   )

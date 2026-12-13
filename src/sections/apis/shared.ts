@@ -11,12 +11,6 @@ export type CategoryFilter = ActorCategory | 'All'
 export const PROFILE_HOST = `apify.com/${APIFY_USERNAME}`
 export const ENDPOINT_PATH = `/v2/store?username=${APIFY_USERNAME}`
 
-export const STATUS_COPY: Record<StoreStatus, string> = {
-  loading: 'Connecting to api.apify.com…',
-  live: 'Live from the Apify Store API',
-  offline: 'Offline snapshot',
-}
-
 /** `.live-dot` tone per store status (undefined = green). */
 export const STATUS_TONE: Record<StoreStatus, 'warn' | 'idle' | undefined> = {
   loading: 'warn',

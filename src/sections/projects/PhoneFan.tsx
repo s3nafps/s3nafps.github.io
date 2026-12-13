@@ -10,9 +10,10 @@ import {
   useTransform,
   type Variants,
 } from 'motion/react'
-import { Pause, Play } from 'lucide-react'
+import { Maximize2, Pause, Play } from 'lucide-react'
 import { EASE_OUT } from '../../components/motion/ease.ts'
 import type { AppProject } from '../../data/types.ts'
+import { useLang } from '../../i18n.ts'
 import { CYCLE_MS } from './content.ts'
 import { useAutoAdvance, usePageVisible } from './hooks.ts'
 import { PhoneFrame } from './PhoneFrame.tsx'
@@ -20,8 +21,9 @@ import './phones.css'
 
 type Shot = AppProject['screenshots'][number]
 
-/** Intrinsic size of every Trackr screenshot. */
-const SHOT_SIZE = { width: 540, height: 1097 }
+function shotSize(shot: Shot) {
+  return { width: 640, height: shot.src.endsWith('caught_up_sheet.webp') ? 1387 : 1300 }
+}
 
 /** Center screen: slides in the direction of travel while crossfading. */
 const slide: Variants = {
@@ -52,7 +54,7 @@ function SideScreen({ shot }: { shot: Shot }) {
         className="proj-shot"
         src={shot.src}
         alt=""
-        {...SHOT_SIZE}
+        {...shotSize(shot)}
         loading="lazy"
         decoding="async"
         initial={{ opacity: 0 }}
@@ -71,6 +73,7 @@ function SideScreen({ shot }: { shot: Shot }) {
  * under reduced motion.
  */
 export function PhoneFan({ shots }: { shots: Shot[] }) {
+  const { t } = useLang()
   const fanRef = useRef<HTMLDivElement>(null)
   const preloaded = useRef(false)
   const screenId = useId()
@@ -135,21 +138,18 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
       className="proj-fan"
       data-motion={reduceMotion ? 'reduced' : 'full'}
       role="group"
-      aria-roledescription="carousel"
-      aria-label="Trackr screenshots"
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
+      aria-roledescription={t('carousel', 'carrousel', 'عرض شرائح')}
+      aria-label={t('Trackr screenshots', 'Captures de Trackr', 'لقطات شاشة Trackr')}
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
-
-      <div className="proj-fan-stage">
+      <div className="proj-fan-stage" onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
         <motion.div
           className="proj-fan-slot proj-fan-slot--side proj-fan-slot--left"
           style={reduceMotion ? undefined : { y: leftY, rotate: leftRotate }}
           aria-hidden="true"
         >
-          <motion.div {...rise(0.3)}>
+          <motion.div {...reduceMotion ? {} : rise(0.3)}>
             <PhoneFrame className="proj-phone--back">
               <SideScreen shot={prev} />
             </PhoneFrame>
@@ -161,7 +161,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
           style={reduceMotion ? undefined : { y: rightY, rotate: rightRotate }}
           aria-hidden="true"
         >
-          <motion.div {...rise(0.42)}>
+          <motion.div {...reduceMotion ? {} : rise(0.42)}>
             <PhoneFrame className="proj-phone--back">
               <SideScreen shot={next} />
             </PhoneFrame>
@@ -169,7 +169,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
         </motion.div>
 
         <motion.div className="proj-fan-slot proj-fan-slot--center" style={reduceMotion ? undefined : { y: centerY }}>
-          <motion.div {...rise(0.1)}>
+          <motion.div {...reduceMotion ? {} : rise(0.1)}>
             <PhoneFrame screenId={screenId} live={running ? 'off' : 'polite'}>
               <AnimatePresence initial={false} custom={direction}>
                 <motion.img
@@ -177,7 +177,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
                   className="proj-shot"
                   src={current.src}
                   alt={current.alt}
-                  {...SHOT_SIZE}
+                  {...shotSize(current)}
                   loading="lazy"
                   decoding="async"
                   custom={direction}
@@ -194,8 +194,13 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
         <span className="proj-fan-floor" aria-hidden="true" />
       </div>
 
+      <a className="proj-fan-caption" href={current.src} target="_blank" rel="noreferrer">
+        <Maximize2 size={15} aria-hidden="true" />
+        <span className="sr-only">{t('Open full screenshot', 'Agrandir la capture', 'تكبير لقطة الشاشة')} · </span>
+        {current.alt}
+      </a>
       <div className="proj-fan-controls">
-        <div className="proj-dots" role="group" aria-label="Choose a screenshot">
+        <div className="proj-dots" role="group" aria-label={t('Choose a screenshot', 'Choisir une capture', 'اختر لقطة شاشة')}>
           {shots.map((shot, dotIndex) => {
             const active = dotIndex === index
             return (
@@ -205,7 +210,7 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
                 className="proj-dot"
                 aria-pressed={active}
                 aria-controls={screenId}
-                aria-label={`Screenshot ${dotIndex + 1} of ${count}: ${shot.alt}`}
+                aria-label={`${t('Screenshot', 'Capture', 'لقطة شاشة')} ${dotIndex + 1}/${count} · ${shot.alt}`}
                 onClick={() => {
                   goTo(dotIndex)
                   setUserPaused(true)
@@ -232,13 +237,20 @@ export function PhoneFan({ shots }: { shots: Shot[] }) {
           <button
             type="button"
             className="proj-fan-toggle"
-            aria-label={userPaused ? 'Play screenshot slideshow' : 'Pause screenshot slideshow'}
+            aria-label={userPaused
+              ? t('Play screenshot slideshow', 'Lancer le diaporama', 'تشغيل عرض الشرائح')
+              : t('Pause screenshot slideshow', 'Suspendre le diaporama', 'إيقاف عرض الشرائح مؤقتًا')}
             onClick={onToggle}
           >
             {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
           </button>
         )}
       </div>
+      <p className="proj-fan-note">{t(
+        'Android test screens with sample data and placeholder posters.',
+        'Captures des tests Android avec données fictives et affiches masquées.',
+        'لقطات من اختبارات أندرويد ببيانات تجريبية وملصقات مؤقتة.',
+      )}</p>
     </div>
   )
 }

@@ -4,4 +4,11 @@
   <path fill="#ffedc4" d="M4 1h10v6H4zm0 9h10v7H4z"/>
   <path fill="#142a46" d="M10 2h3v4h-3z"/>
   <path fill="#d9523a" d="M5 11h8v2H5zm0 3h8v1H5z"/>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .led { animation: read 4s steps(1) infinite }
+      @keyframes read { 0%,6%,14% { fill:#97ffaf } 3%,10%,19% { fill:#142a46 } }
+    }
+  </style>
+  <path class="led" fill="#142a46" d="M11 3h1v2h-1z"/>
 </svg>

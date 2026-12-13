@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
+import { useLang } from '../../i18n.ts'
 import { CountUp } from '../../components/motion/CountUp.tsx'
 import type { StoreStatus } from '../../hooks/useApifyStore.ts'
 import { STORE_URL, type StoreSummary } from '../../lib/apify.ts'
-import { relativeTime } from '../../lib/format.ts'
-import { ENDPOINT_PATH, STATUS_COPY, STATUS_TONE, riseInView } from './shared.ts'
+import { lastRunLabel } from './catalog.ts'
+import { ENDPOINT_PATH, STATUS_TONE, riseInView } from './shared.ts'
 import './console.css'
 
 type LivePanelProps = {
@@ -35,30 +36,38 @@ function Swap({ swapKey, children }: { swapKey: string; children: ReactNode }) {
 
 /** Slim glass "console" strip fed by the public Apify Store API. */
 export function LivePanel({ status, summary, hasStats }: LivePanelProps) {
-  const lastRun = relativeTime(summary.lastRunAt)
+  const { lang, t } = useLang()
+  const lastRun = lastRunLabel(summary.lastRunAt, lang)
+  const locale = t('en-US', 'fr', 'ar-DZ')
+  const format = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format, [locale])
+  const statusCopy = {
+    loading: t('Connecting to api.apify.com…', 'Connexion à api.apify.com…', 'جارٍ الاتصال بموقع api.apify.com…'),
+    live: t('Live from the Apify Store API', 'En direct de l’API Apify Store', 'بيانات مباشرة من متجر Apify'),
+    offline: t('Offline snapshot', 'Version hors ligne', 'نسخة محفوظة دون اتصال'),
+  }
 
   return (
     <motion.div className="apis-console" data-status={status} {...riseInView(0.1)}>
       <div className="apis-console-status" role="status">
         <span className="live-dot" data-tone={STATUS_TONE[status]} />
-        <Swap swapKey={status}>{STATUS_COPY[status]}</Swap>
+        <Swap swapKey={status}>{statusCopy[status]}</Swap>
       </div>
 
       <dl className="apis-console-stats">
         <div className="apis-console-stat">
-          <dt>Actors</dt>
+          <dt>{t('Actors', 'Outils', 'الأدوات')}</dt>
           <dd>
-            <CountUp value={summary.actorCount} duration={1.2} />
+            <CountUp format={format} value={summary.actorCount} duration={1.2} />
           </dd>
         </div>
         <div className="apis-console-stat">
-          <dt>Total runs</dt>
+          <dt>{t('Total runs', 'Exécutions', 'إجمالي مرات التشغيل')}</dt>
           <dd>
-            <Swap swapKey={hasStats ? 'live' : 'none'}>{hasStats ? <CountUp value={summary.totalRuns} /> : '—'}</Swap>
+            <Swap swapKey={hasStats ? 'live' : 'none'}>{hasStats ? <CountUp format={format} value={summary.totalRuns} /> : '—'}</Swap>
           </dd>
         </div>
         <div className="apis-console-stat">
-          <dt>Last run</dt>
+          <dt>{t('Last run', 'Dernière exécution', 'آخر تشغيل')}</dt>
           <dd>
             <Swap swapKey={lastRun || 'none'}>{lastRun || '—'}</Swap>
           </dd>
@@ -67,9 +76,9 @@ export function LivePanel({ status, summary, hasStats }: LivePanelProps) {
 
       <a className="apis-endpoint" href={STORE_URL} target="_blank" rel="noreferrer">
         <span className="apis-endpoint-method">GET</span>
-        <span className="apis-endpoint-path">{ENDPOINT_PATH}</span>
+        <span className="apis-endpoint-path" dir="ltr">{ENDPOINT_PATH}</span>
         <ArrowUpRight size={14} aria-hidden="true" />
-        <span className="sr-only">(raw JSON, opens in a new tab)</span>
+        <span className="sr-only">{t('(raw JSON, opens in a new tab)', '(JSON brut, s’ouvre dans un nouvel onglet)', '(بيانات JSON خام، تُفتح في علامة تبويب جديدة)')}</span>
       </a>
     </motion.div>
   )

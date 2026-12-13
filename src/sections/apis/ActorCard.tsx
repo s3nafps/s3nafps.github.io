@@ -1,8 +1,9 @@
 import { useEffect, useState, type PointerEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { useLang } from '../../i18n.ts'
 import type { ActorWithStats } from '../../data/types.ts'
 import { useFinePointer } from '../../hooks/useMediaQuery.ts'
-import { compactNumber } from '../../lib/format.ts'
+import { runsLabel } from './catalog.ts'
 import { CardMedia } from './CardMedia.tsx'
 import './card.css'
 
@@ -21,6 +22,7 @@ type ActorCardProps = {
  * so the entire card is clickable without nesting a heading inside a button.
  */
 export function ActorCard({ actor, suspended = false, onOpen }: ActorCardProps) {
+  const { lang, t } = useLang()
   const finePointer = useFinePointer()
   const [hovered, setHovered] = useState(false)
   const [intent, setIntent] = useState(false)
@@ -75,14 +77,14 @@ export function ActorCard({ actor, suspended = false, onOpen }: ActorCardProps) 
             onBlur={() => setFocused(false)}
           >
             {actor.title}
-            <span className="sr-only">: details and API examples</span>
+            <span className="sr-only">{t(': details and API examples', ' — détails et exemples d’API', '، التفاصيل وأمثلة استخدام الواجهة')}</span>
           </button>
         </h3>
         <p>{actor.tagline}</p>
       </div>
       <div className="apis-price">
         {actor.priceLabel}
-        {runs !== undefined && <p>{compactNumber(runs)} {runs === 1 ? 'run' : 'runs'}</p>}
+        {runs !== undefined && <p>{runsLabel(runs, lang)}</p>}
       </div>
       <ArrowUpRight aria-hidden="true" />
     </article>

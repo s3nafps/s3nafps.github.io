@@ -13,3 +13,4 @@
   font: 400 1.55rem/1 var(--font-display);
 }
 .footer-inner a:hover { text-decoration: underline; }
+.footer-inner { gap: 6px 24px; }

@@ -2,34 +2,97 @@ import type { AppProject, RepoProject } from './types.ts'
 
 const screenshot = (name: string, alt: string) => ({ src: `/previews/trackr/${name}.webp`, alt })
 
-export const trackr: AppProject = {
-  slug: 'trackr',
-  indexLabel: 'Android watchlist',
-  title: 'Trackr',
-  tagline: 'Track movies, TV and anime with your friends.',
-  description:
-    'An Android app for logging what you watch, rating it, ticking off episodes and seeing what your friends are up to. Movies and TV come from TMDB, anime from AniList, and everything syncs through Supabase, so your list works offline and follows you across devices.',
-  highlights: ['Offline-first sync', 'Friends & shared watchlists', 'Imports from AniList, MAL & Letterboxd'],
-  stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Hilt', 'Room', 'WorkManager', 'Supabase', 'TMDB', 'AniList GraphQL'],
-  repo: 'https://github.com/s3nafps/trackr',
-  release: 'https://github.com/s3nafps/trackr/releases/latest',
-  features: [
-    { title: 'Discover', copy: 'Trending, airing this week, and a "For You" row built from what you rated highly.' },
-    { title: 'My List', copy: 'Watching, completed, plan to watch and dropped, with +1 episode and new-episode alerts.' },
-    { title: 'Friends', copy: 'Activity feed with reactions, Watch Together, recommendations and shared watchlists.' },
-    { title: 'Where to watch', copy: 'Streaming, rent and buy options for your country, plus trailers, cast and seasons.' },
-    { title: 'Year in review', copy: 'Titles finished, hours watched and top ratings, shareable as an image.' },
-    { title: 'Your data', copy: 'Import from AniList, MyAnimeList and Letterboxd; export to JSON or CSV.' },
-  ],
-  screenshots: [
-    screenshot('home', 'Trackr home screen with continue watching and trending movies'),
-    screenshot('detail', 'Title details with rating, cast and where to watch'),
-    screenshot('mylist', 'My List grouped by watching status'),
-    screenshot('friends', 'Friends activity feed'),
-    screenshot('search', 'Search across movies, TV and anime'),
-    screenshot('profile', 'Profile with watching stats and charts'),
-  ],
+export const trackrVersion = 'v2.0.0'
+
+export function localizedTrackr(t: (en: string, fr: string, ar: string) => string): AppProject {
+  return {
+    slug: 'trackr',
+    indexLabel: t('Android watchlist', 'Liste de visionnage sur Android', 'قائمة مشاهدة على أندرويد'),
+    title: 'Trackr',
+    tagline: t(
+      'What did I watch? What should we watch next?',
+      'Qu’est-ce que j’ai déjà vu ? Et ce soir, on regarde quoi ?',
+      'ماذا شاهدت؟ وماذا سنشاهد معًا الليلة؟',
+    ),
+    description: t(
+      'I built Trackr for Android to keep movies, TV shows and anime in one library. I can log an episode offline, then pick a film with friends from a shared list.',
+      'J’ai créé Trackr pour Android afin de réunir films, séries et animés dans une seule bibliothèque. Je peux cocher un épisode hors ligne, puis choisir un film avec des amis dans une liste commune.',
+      'طوّرت Trackr لأندرويد لأجمع الأفلام والمسلسلات والأنمي في مكتبة واحدة. أستطيع تسجيل حلقة بلا اتصال ثم اختيار فيلم مع أصدقائي من قائمة مشتركة.',
+    ),
+    highlights: [
+      t('Movie Night voting and scheduling', 'Votes et programmation de soirées ciné', 'التصويت وتحديد موعد سهرة الأفلام'),
+      t('Episode guides that hide spoilers', 'Guides des épisodes sans spoilers', 'أدلة حلقات تُخفي تفاصيل الأحداث'),
+      t('Tonight’s Pick by mood and runtime', 'Suggestions selon l’humeur et le temps disponible', 'اقتراحات حسب المزاج والوقت المتاح'),
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Hilt', 'Room', 'WorkManager', 'Supabase', 'TMDB', 'AniList GraphQL'],
+    repo: 'https://github.com/s3nafps/trackr',
+    release: 'https://github.com/s3nafps/trackr/releases/latest',
+    features: [
+      {
+        title: t('Discover', 'Découverte', 'استكشاف'),
+        copy: t(
+          'Reorder the home screen, browse seasonal anime or ask Tonight’s Pick for a film that fits your evening.',
+          'Réorganisez l’accueil, parcourez les animés de saison ou demandez à Tonight’s Pick un film adapté à votre soirée.',
+          'رتّب الشاشة الرئيسية وتصفّح أنمي الموسم أو اطلب من Tonight’s Pick فيلمًا يناسب سهرتك.',
+        ),
+      },
+      {
+        title: t('Episodes', 'Épisodes', 'الحلقات'),
+        copy: t(
+          'Swipe to mark a whole run of episodes as watched. Names and stills stay hidden until you watch or reveal them.',
+          'Balayez pour marquer plusieurs épisodes comme vus. Les titres et images restent masqués jusqu’au visionnage ou à votre demande.',
+          'اسحب لتسجيل كل الحلقات حتى الحلقة المختارة. تبقى الأسماء والصور مخفية حتى تشاهد الحلقة أو تكشفها بنفسك.',
+        ),
+      },
+      {
+        title: t('Friends', 'Amis', 'الأصدقاء'),
+        copy: t(
+          'Compare ratings on titles you’ve both seen, recommend a film or discuss a single episode with friends.',
+          'Comparez vos notes sur les titres vus en commun, recommandez un film ou discutez d’un épisode entre amis.',
+          'قارن تقييمات الأعمال التي شاهدتماها معًا أو اقترح فيلمًا أو ناقش حلقة بعينها مع أصدقائك.',
+        ),
+      },
+      {
+        title: t('Where to watch', 'Où regarder', 'أين تشاهد'),
+        copy: t(
+          'Check streaming options in your country and save a date on your phone before a film leaves a service.',
+          'Consultez les plateformes disponibles dans votre pays et notez sur votre téléphone la date de retrait d’un film.',
+          'اطّلع على منصات العرض في بلدك واحفظ على هاتفك موعد مغادرة الفيلم للمنصة.',
+        ),
+      },
+      {
+        title: t('Watch history', 'Historique', 'سجل المشاهدة'),
+        copy: t(
+          'Pin four favorites, browse the monthly calendar or share a year in review.',
+          'Épinglez quatre favoris, parcourez le calendrier mensuel ou partagez votre bilan annuel.',
+          'ثبّت أربعة أعمال مفضلة وتصفّح التقويم الشهري أو شارك حصيلة العام.',
+        ),
+      },
+      {
+        title: t('Your data', 'Vos données', 'بياناتك'),
+        copy: t(
+          'Import from AniList, MyAnimeList or Letterboxd. Export the library as JSON or CSV.',
+          'Importez depuis AniList, MyAnimeList ou Letterboxd. Exportez la bibliothèque en JSON ou CSV.',
+          'استورد من AniList أو MyAnimeList أو Letterboxd وصدّر المكتبة بصيغة JSON أو CSV.',
+        ),
+      },
+    ],
+    screenshots: [
+      screenshot('friends', t('Friends’ activity and shared watchlists', 'Activité des amis et listes communes', 'نشاط الأصدقاء وقوائم المشاهدة المشتركة')),
+      screenshot('friend_profile', t('A friend’s profile and Watch Together', 'Profil d’une amie et sélection commune', 'ملف صديقة وخيارات المشاهدة معًا')),
+      screenshot('home', t('Upcoming episodes and new films', 'Épisodes à venir et nouveaux films', 'الحلقات القادمة والأفلام الجديدة')),
+      screenshot('search', t('Search by title, type or genre', 'Recherche par titre, type ou genre', 'البحث بالعنوان أو النوع أو التصنيف')),
+      screenshot('detail', t('Dune: Part Two details and trailer', 'Fiche et bande-annonce de Dune, deuxième partie', 'تفاصيل فيلم ديون الجزء الثاني وإعلانه')),
+      screenshot('detail_airing', t('Next episode of Frieren', 'Prochain épisode de Frieren', 'الحلقة المقبلة من فريرن')),
+      screenshot('caught_up_sheet', t('Caught up on Severance', 'Tous les épisodes disponibles de Severance sont vus', 'اكتملت مشاهدة الحلقات المتاحة من سيفرنس')),
+      screenshot('login', t('Google sign-in screen', 'Connexion avec Google', 'شاشة تسجيل الدخول عبر Google')),
+      screenshot('profile', t('Profile, statistics and year in review', 'Profil, statistiques et bilan annuel', 'الملف الشخصي والإحصائيات وحصيلة العام')),
+      screenshot('mylist', t('Library with episode progress', 'Bibliothèque et progression par épisode', 'المكتبة وتقدّم مشاهدة الحلقات')),
+    ],
+  }
 }
+
+export const trackr = localizedTrackr((en) => en)
 
 export const repoProjects: RepoProject[] = [
   {

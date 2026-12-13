@@ -5,12 +5,12 @@
 .apis-filter::-webkit-scrollbar { display: none; }
 .apis-filter-btn {
   position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px;
-  min-height: 44px; padding: 8px 14px 10px 0; margin-right: 8px;
+  min-height: 44px; padding-block: 8px 10px; padding-inline-end: 14px; margin-inline-end: 8px;
   color: var(--muted); font-size: 0.88rem; font-weight: 500; white-space: nowrap;
 }
 .apis-filter-btn:hover, .apis-filter-btn[aria-pressed='true'] { color: var(--ink); }
 .apis-filter-pill {
-  position: absolute; left: 0; right: 14px; bottom: 0; height: 3px;
+  position: absolute; inset-inline: 0 14px; bottom: 0; height: 3px;
   background: var(--accent); border-radius: 0; box-shadow: none;
 }
 .apis-filter-label, .apis-filter-count { position: relative; }
@@ -21,5 +21,5 @@
 .apis-filter-btn[aria-pressed='true'] .apis-filter-count { color: var(--accent); background: none; }
 
 @media (max-width: 720px) {
-  .apis-filter-btn { padding: 8px 12px 10px 0; font-size: 0.84rem; }
+  .apis-filter-btn { padding-inline-end: 12px; font-size: 0.84rem; }
 }

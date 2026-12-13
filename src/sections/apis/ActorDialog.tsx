@@ -1,10 +1,11 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { motion, useIsPresent, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, X } from 'lucide-react'
+import { useLang } from '../../i18n.ts'
 import { EASE_OUT } from '../../components/motion/ease.ts'
 import type { ActorWithStats } from '../../data/types.ts'
 import { actorStoreUrl, buildSnippets } from '../../lib/apify.ts'
-import { relativeTime } from '../../lib/format.ts'
+import { categoryLabel, lastRunLabel } from './catalog.ts'
 import { ActorCover } from './ActorCover.tsx'
 import { ApiPanel } from './ApiPanel.tsx'
 import { trapTab } from './modal.ts'
@@ -35,6 +36,7 @@ type ActorDialogProps = {
  * Scroll lock, inert page and focus return are handled by `useModalLock` in the section.
  */
 export function ActorDialog({ actor, onClose }: ActorDialogProps) {
+  const { lang, t } = useLang()
   const panelRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const isPresent = useIsPresent()
@@ -97,10 +99,10 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
 
           <motion.header className="apis-dialog-bar" {...appear(0.1)}>
             <img className="apis-dialog-icon" src={icon} alt="" width={28} height={28} decoding="async" onError={iconFallback} />
-            <span className="apis-dialog-path">
+            <span className="apis-dialog-path" dir="ltr">
               {PROFILE_HOST}/<strong>{actor.slug}</strong>
             </span>
-            <button type="button" className="apis-dialog-close" onClick={onClose} aria-label="Close">
+            <button type="button" className="apis-dialog-close" onClick={onClose} aria-label={t('Close', 'Fermer', 'إغلاق')}>
               <X size={18} aria-hidden="true" />
             </button>
           </motion.header>
@@ -114,7 +116,7 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
               onLayoutAnimationComplete={() => setLanded(true)}
             >
               {poster ? (
-                <img src={poster} alt={promo ? '' : `Promo still for ${actor.title}`} width={960} height={540} decoding="async" />
+                <img src={poster} alt={promo ? '' : t(`Promo still for ${actor.title}`, `Aperçu de l’outil « ${actor.title} »`, `معاينة أداة ${actor.title}`)} width={960} height={540} decoding="async" />
               ) : (
                 <ActorCover actor={actor} />
               )}
@@ -127,17 +129,17 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
                   playsInline
                   autoPlay={autoplayAllowed && !reduceMotion}
                   preload="metadata"
-                  aria-label={`${actor.title} promo video`}
+                  aria-label={t(`${actor.title} promo video`, `Démonstration de l’outil « ${actor.title} »`, `عرض توضيحي لأداة ${actor.title}`)}
                 />
               ) : null}
             </motion.div>
 
             <motion.div className="apis-dialog-info" {...appear(0.16)}>
               <p className="apis-dialog-kicker">
-                <span>{actor.category}</span>
+                <span>{categoryLabel(actor.category, lang)}</span>
                 {actor.featured ? (
                   <span className="apis-dialog-featured">
-                    Featured
+                    {t('Featured', 'À la une', 'مميّزة')}
                   </span>
                 ) : null}
               </p>
@@ -148,25 +150,25 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
 
               <dl className="apis-facts">
                 <div className="apis-fact apis-fact--price">
-                  <dt>Price</dt>
+                  <dt>{t('Price', 'Tarif', 'السعر')}</dt>
                   <dd>{actor.priceLabel}</dd>
                 </div>
                 {stats ? (
                   <>
                     <div className="apis-fact">
-                      <dt>Runs</dt>
-                      <dd>{stats.runs.toLocaleString('en-US')}</dd>
+                      <dt>{t('Runs', 'Exécutions', 'مرات التشغيل')}</dt>
+                      <dd>{stats.runs.toLocaleString(t('en-US', 'fr', 'ar-DZ'))}</dd>
                     </div>
                     <div className="apis-fact">
-                      <dt>Last run</dt>
-                      <dd>{relativeTime(stats.lastRunAt) || '—'}</dd>
+                      <dt>{t('Last run', 'Dernière exécution', 'آخر تشغيل')}</dt>
+                      <dd>{lastRunLabel(stats.lastRunAt, lang) || '—'}</dd>
                     </div>
                   </>
                 ) : null}
               </dl>
 
               {actor.tags.length > 0 ? (
-                <ul className="chip-list" aria-label="Tags">
+                <ul className="chip-list" aria-label={t('Tags', 'Mots-clés', 'الوسوم')}>
                   {actor.tags.map((tag) => (
                     <li key={tag} className="chip">
                       {tag}
@@ -176,7 +178,7 @@ export function ActorDialog({ actor, onClose }: ActorDialogProps) {
               ) : null}
 
               <a className="btn btn-primary apis-dialog-cta" href={actorStoreUrl(actor.slug)} target="_blank" rel="noreferrer">
-                Open in Apify Store <ArrowUpRight size={16} className="icon-lift" aria-hidden="true" />
+                {t('Open in Apify Store', 'Voir sur Apify', 'فتح في متجر Apify')} <ArrowUpRight size={16} className="icon-lift" aria-hidden="true" />
               </a>
             </motion.div>
           </div>

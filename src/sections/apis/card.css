@@ -10,7 +10,9 @@
 }
 .apis-card:is(:hover, :focus-within) { background: var(--bg-elev); }
 .apis-card-title { font: 720 1.18rem/1.3 var(--font-body); letter-spacing: -.025em; }
-.apis-card-open { text-align: left; }
+:lang(ar) .apis-card-title { line-height: 1.55; letter-spacing: 0; }
+:lang(ar) .apis-card p { line-height: 1.75; }
+.apis-card-open { text-align: start; }
 .apis-card-open::after { content: ''; position: absolute; inset: 0; z-index: 3; }
 .apis-card p { font-size: .93rem; color: var(--muted); line-height: 1.4; margin-top: .35em; }
 .apis-price { font-size: .94rem; font-weight: 650; }

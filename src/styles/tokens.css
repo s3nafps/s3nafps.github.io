@@ -67,3 +67,36 @@
   --red: #972a23;
   --cyan: #075866;
 }
+
+@font-face {
+  font-family: 'Noto Arabic';
+  src: url('/fonts/noto-ar.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root:lang(ar) {
+  --font-display: Jersey, 'Noto Arabic', sans-serif;
+  --font-mono: 'Noto Arabic', monospace;
+  --font-body: 'DM Sans', 'Noto Arabic', sans-serif;
+}
+:root:lang(ar) :where(h1,h2,h3,h4,.section-title) { line-height: 1.45; }
+:root:lang(ar) * { letter-spacing: normal; }
+:root[data-scene='morning'] {
+  --bg: #ffebcf;
+  --bg-elev: #fff4e3;
+  --surface: #fffaf1;
+  --surface-2: #ffdaa9;
+  --surface-3: #f5c994;
+  --muted: #604a47;
+}
+:root[data-scene='sunset'] {
+  --bg: #ffc19e;
+  --bg-elev: #ffdcc3;
+  --surface: #ffead8;
+  --surface-2: #ffb287;
+  --surface-3: #f19773;
+  --muted: #553849;
+  --ink: #281c39;
+  --accent: #762333;
+  --green: #075341;
+}

@@ -29,10 +29,10 @@
 .contact-copy-icon > span { display: grid; place-items: center; }
 .contact-copy[data-state='copied'] { border-color: var(--green); color: var(--green-ink); }
 .contact-toast {
-  position: absolute; bottom: calc(100% + 10px); left: 0; z-index: 3;
+  position: absolute; bottom: calc(100% + 10px); inset-inline-end: 0; z-index: 3;
   display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px;
   background: var(--ink); color: var(--bg);
-  font: 500 0.78rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
+  width: max-content; max-width: min(34ch, 100vw - 2 * var(--gutter)); font: 500 0.78rem/1.4 var(--font-body); pointer-events: none;
 }
 
 .contact-links {
@@ -42,7 +42,7 @@
 .contact-links > li { display: flex; min-width: 0; }
 .contact-link {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
-  width: 100%; padding: 16px 0; border-bottom: 1px solid var(--line); text-align: left;
+  width: 100%; padding: 16px 0; border-bottom: 1px solid var(--line); text-align: start;
 }
 .contact-link:hover .contact-link-label { color: var(--accent); }
 .contact-link-icon { display: grid; place-items: center; color: var(--accent); }
@@ -62,10 +62,13 @@
 .contact-meta > span { display: inline-flex; align-items: center; gap: 8px; }
 .contact-meta time { color: var(--ink-2); }
 
+@media (max-width: 940px) {
+  .contact-email-row { flex-direction: column; align-items: flex-start; }
+  .contact-toast { top: calc(100% + 6px); bottom: auto; inset-inline: 0 auto; }
+  .contact-links { margin-top: 46px; }
+}
 @media (max-width: 720px) {
   .contact-links { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  .contact-email-row { flex-direction: column; align-items: flex-start; }
-  .contact-toast { top: calc(100% + 10px); bottom: auto; }
 }
 @media (max-width: 520px) {
   .contact-meta { flex-direction: column; }

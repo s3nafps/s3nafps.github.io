@@ -59,7 +59,7 @@ function sky(paint: Paint, dark: boolean, tick: number) {
   }
 }
 
-export function drawDesk(ctx: CanvasRenderingContext2D, dark: boolean, tick: number) {
+export function drawDesk(ctx: CanvasRenderingContext2D, dark: boolean, tick: number, rain = false) {
   const { cup, leds, terminal, panes } = dark ? night : day
   const paint: Paint = (x, y, w, h, color, alpha = 1) => {
     ctx.fillStyle = color
@@ -69,9 +69,16 @@ export function drawDesk(ctx: CanvasRenderingContext2D, dark: boolean, tick: num
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
   ctx.save()
   ctx.beginPath()
-  for (const [left, right] of panes) ctx.rect(left / 2, 30, (right - left) / 2, 63)
+  for (const [left, right] of panes) ctx.rect(left / 2, 30, (right - left) / 2, rain ? 115 : 63)
   ctx.clip()
-  sky(paint, dark, tick)
+  if (rain) {
+    paint(210, 52, 400, 320, '#486383', .35)
+    for (let i = 0; i < 56; i++) {
+      const y = (tick * (9 + i % 3) + i * 37) % 240
+      const x = 247 + (i * 113 % 384) - y * .17
+      paint(x, y + 58, 2, 15, '#d8faff', .72)
+    }
+  } else sky(paint, dark, tick)
   ctx.restore()
 
   for (let i = 0; i < 13; i++) {

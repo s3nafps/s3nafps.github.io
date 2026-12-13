@@ -68,13 +68,22 @@ called over REST, from the JavaScript or Python API clients, or by AI agents thr
 
 ## About this site
 
-An illustrated pixel-art workstation overlooking Algiers. Each monitor, phone
-or server link opens a project story. The directory works on every screen.
-The theme switch changes the scene from day to night. Local Jersey 10 and DM
-Sans fonts are bundled with their licenses in `public/fonts/`.
+The workstation follows Algiers time through morning, afternoon, sunset and
+midnight. Select the window to override the time or turn on rain. The monitors
+open a project browser, the phone runs a sample Trackr Movie Night and the
+server shows infrastructure diagrams. Select the books for qualifications.
+Ctrl+K or Cmd+K opens quick search. Sound is opt-in and the scene respects
+reduced motion.
 
-The site includes an Active Directory report, an interactive Trackr gallery,
-cloud and VPS diagrams, and a filterable API catalog with videos and examples.
+The interface supports English, French and Arabic. Fonts and licenses are in
+`public/fonts/`. Language and scene choices stay in browser storage. The footer
+counts visits on this browser using a local number and a per-tab session flag.
+Reloads in the same tab don't increase it. The count stays on the device.
+
+Recent activity uses GitHub’s public API for commits, repositories and Trackr
+releases, with a 15-minute session cache and direct links when offline.
+Movie Night uses fictional films and sample votes. Its schedule exists only
+while the demo is mounted.
 
 The APIs section reads **live data from the public Apify Store API**
 (`GET https://api.apify.com/v2/store?username=s3nafps`, no token needed) and merges
@@ -98,18 +107,18 @@ pnpm preview      # serve the production build
 
 | Path | What lives there |
 |---|---|
-| `src/data/` | All copy as typed data: profile, experience, Actors, projects |
+| `src/data/` | Profile, experience, Actors, project data and Trackr translations |
 | `src/lib/apify.ts` | Apify Store client (fetch, cache, merge) and API snippet builders |
-| `src/sections/` | One file per page section, each with its own CSS |
+| `src/sections/` | Page sections, localized case studies and the interactive desk |
 | `src/components/` | Nav and the motion primitives (`Reveal`, `SplitText`, `CountUp`, …) |
-| `src/styles/` | Design tokens (dark/light) and shared utilities |
+| `src/styles/` | Design tokens for the four scenes and shared utilities |
 | `public/media/` | Full-size Actor promo media (linked from the Apify Store READMEs — do not move) |
 | `public/previews/` | Lightweight posters, preview loops and screenshots used by the page |
 | `scripts/` | `make-previews.py` (media) and `make-og.mjs` (social image) |
 | `cv/` | CV source and PDF generator |
 | `.github/workflows/` | CI checks and the GitHub Pages deploy |
 
-To update the copy, edit the files in `src/data/`. To refresh media, run
+Edit project stories in `src/sections/projects/directory.ts` and Trackr in `src/data/projects.ts`. To refresh media, run
 `python scripts/make-previews.py --trackr ../trackr --adhc ../ADHealthCheck-PowerShell`
 (needs ffmpeg and Pillow). To regenerate the social image, run `node scripts/make-og.mjs`
 (needs Playwright).

@@ -257,13 +257,15 @@
     <script>
       // Mark JS-capable browsers before first paint so the static fallback stays for crawlers.
       document.documentElement.classList.add('js')
-      // Apply the saved theme before first paint (daylight is the default).
-      try {
-        if (localStorage.getItem('portfolio-theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark'
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#102338')
-        }
-      } catch {}
+      // Match useTheme before React mounts, even on a first visit.
+      let scene
+      try { scene = localStorage.getItem('portfolio-theme') } catch {}
+      if (!['light', 'dark', 'sunset', 'morning'].includes(scene)) {
+        const hour = Number(new Intl.DateTimeFormat('en', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Africa/Algiers' }).format())
+        scene = hour < 6 || hour >= 20 ? 'dark' : hour < 11 ? 'morning' : hour < 17 ? 'light' : 'sunset'
+      }
+      document.documentElement.dataset.scene = scene
+      document.documentElement.dataset.theme = scene === 'dark' ? 'dark' : 'light'
     </script>
     <style>
       .js #static {
@@ -348,9 +350,8 @@
         <h2 id="projects">Projects</h2>
         <h3>Trackr</h3>
         <p>
-          Track movies, TV and anime with your friends. An Android app for logging what you watch, rating it, ticking off episodes
-          and seeing what your friends are up to. Movies and TV come from TMDB, anime from AniList, and everything syncs through
-          Supabase, so the list works offline and follows you across devices.
+          Trackr v2.0.0 for Android keeps movies, TV and anime in one offline library. Vote with friends and schedule
+          a Movie Night, check episode guides with spoilers hidden, or use Tonight’s Pick to choose by mood and runtime.
           <a href="https://github.com/s3nafps/trackr">Trackr on GitHub</a>.
         </p>
         <h3>ADHealthCheck</h3>

@@ -1,3 +1,4 @@
+import { useLang } from '../../i18n.ts'
 import { useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { EASE_OUT } from '../../components/motion/ease.ts'
@@ -16,6 +17,12 @@ const timing = (id: string, phase: Phase, duration: number) =>
   phase.instant ? { duration: 0 } : { duration, delay: (DIAGRAM_STEP[id] ?? 0) * STEP_S, ease: EASE_OUT }
 
 function Node({ node, phase }: { node: DiagramNode; phase: Phase }) {
+  const { t } = useLang()
+  const labels: Record<string, string> = {
+    'private nodes': t('private nodes', 'nœuds privés', 'عُقد خاصة'),
+    'plan SA': t('plan SA', 'SA plan', 'حساب التخطيط'),
+    'deploy SA': t('deploy SA', 'SA déploiement', 'حساب النشر'),
+  }
   const cx = node.x + node.w / 2
   const cy = node.y + node.h / 2
   const offset = (node.lines.length - 1) / 2
@@ -30,7 +37,7 @@ function Node({ node, phase }: { node: DiagramNode; phase: Phase }) {
       <text textAnchor="middle" dominantBaseline="central">
         {node.lines.map((line, index) => (
           <tspan key={line} x={cx} y={cy + (index - offset) * LINE_H}>
-            {line}
+            {labels[line] ?? line}
           </tspan>
         ))}
       </text>
@@ -61,6 +68,7 @@ function Packet({ points, delay }: { points: Array<[number, number]>; delay: num
 }
 
 function Sketch({ layout, phase, flowing, className }: { layout: DiagramLayout; phase: Phase; flowing: boolean; className: string }) {
+  const { t } = useLang()
   const { zone } = layout
   return (
     <svg className={`proj-lz-svg ${className}`} viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true">
@@ -72,7 +80,7 @@ function Sketch({ layout, phase, flowing, className }: { layout: DiagramLayout; 
       >
         <rect x={zone.x} y={zone.y} width={zone.w} height={zone.h} rx="14" />
         <text x={zone.labelX} y={zone.labelY}>
-          custom VPC
+          {t('custom VPC', 'VPC dédié', 'شبكة VPC خاصة')}
         </text>
       </motion.g>
 
@@ -118,6 +126,7 @@ function Sketch({ layout, phase, flowing, className }: { layout: DiagramLayout; 
  * Two layouts of the same graph; a container query picks one for the card width.
  */
 export function LandingZoneDiagram() {
+  const { t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const show = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
   const active = useInView(ref)
@@ -130,9 +139,11 @@ export function LandingZoneDiagram() {
       <Sketch layout={DIAGRAM_WIDE} phase={phase} flowing={flowing} className="proj-lz-svg--wide" />
       <Sketch layout={DIAGRAM_TALL} phase={phase} flowing={flowing} className="proj-lz-svg--tall" />
       <figcaption className="sr-only">
-        Architecture: GitHub Actions signs in with OIDC through Workload Identity Federation, which grants a plan
-        service account and a deploy service account. Both reach private GKE nodes inside a custom VPC, which use
-        Cloud KMS and Artifact Registry at project level, outside the VPC.
+        {t(
+          'GitHub Actions uses Workload Identity Federation and separate planning and deployment accounts to reach private GKE nodes. Cloud KMS and Artifact Registry sit outside the VPC.',
+          'GitHub Actions utilise Workload Identity Federation et deux comptes distincts pour planifier et déployer sur les nœuds GKE privés. Cloud KMS et Artifact Registry restent hors du VPC.',
+          'يستخدم GitHub Actions خدمة Workload Identity Federation وحسابين مستقلين للتخطيط والنشر على عُقد GKE الخاصة. توجد خدمتا Cloud KMS وArtifact Registry خارج شبكة VPC.',
+        )}
       </figcaption>
     </figure>
   )

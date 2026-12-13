@@ -47,3 +47,10 @@
   .directory li span { display: none; }
   .directory h2 { font-size: clamp(31px, 9vw, 44px); }
 }
+.directory img, .repo-art { object-fit: contain; aspect-ratio: 1.72; }
+.directory img { width: clamp(70px, 9vw, 130px); }
+.repo-art { margin-bottom: 14px; }
+:lang(ar) .section-title { font-size: clamp(1.6rem, 3.5vw, 3rem); font-weight: 700; }
+@media (max-width: 390px) {
+  .directory li a { font-size: 16px; gap: .45em; }
+}

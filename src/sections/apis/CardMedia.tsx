@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Play } from 'lucide-react'
+import { useLang } from '../../i18n.ts'
 import type { ActorWithStats } from '../../data/types.ts'
 import { useInViewVideo } from '../../hooks/useInViewVideo.ts'
 import { ActorCover } from './ActorCover.tsx'
@@ -18,6 +19,7 @@ type CardMediaProps = {
  * The <video> is only mounted the first time it is needed, so idle cards cost one image.
  */
 export function CardMedia({ actor, active }: CardMediaProps) {
+  const { t } = useLang()
   const videoRef = useRef<HTMLVideoElement>(null)
   const reduceMotion = useReducedMotion()
   const { poster, preview } = actor.media
@@ -36,7 +38,7 @@ export function CardMedia({ actor, active }: CardMediaProps) {
       data-playing={playing || undefined}
     >
       {poster ? (
-        <img src={poster} alt={`Promo still for ${actor.title}`} width={960} height={540} loading="lazy" decoding="async" />
+        <img src={poster} alt={t(`Promo still for ${actor.title}`, `Aperçu de l’outil « ${actor.title} »`, `معاينة أداة ${actor.title}`)} width={960} height={540} loading="lazy" decoding="async" />
       ) : (
         <ActorCover actor={actor} />
       )}
@@ -59,7 +61,7 @@ export function CardMedia({ actor, active }: CardMediaProps) {
       <span className="apis-media-shade" aria-hidden="true" />
       {actor.featured ? (
         <span className="apis-badge">
-          Featured
+          {t('Featured', 'À la une', 'مميّزة')}
         </span>
       ) : null}
       {canPreview ? (

@@ -1,4 +1,6 @@
 import { LayoutGroup, motion } from 'motion/react'
+import { useLang } from '../../i18n.ts'
+import { categoryLabel } from './catalog.ts'
 import type { CategoryFilter as Filter } from './shared.ts'
 import './filter.css'
 
@@ -12,9 +14,10 @@ type CategoryFilterProps = {
 
 /** Toggle buttons with a pill that slides to the active one. */
 export function CategoryFilter({ options, value, onChange, controls }: CategoryFilterProps) {
+  const { lang, t } = useLang()
   return (
     <LayoutGroup id="apis-filter">
-      <motion.div className="apis-filter" role="group" aria-label="Filter Actors by category" layoutScroll>
+      <motion.div className="apis-filter" role="group" aria-label={t('Filter Actors by category', 'Filtrer les outils par catégorie', 'تصفية الأدوات حسب الفئة')} layoutScroll>
         {options.map((option) => {
           const active = option.id === value
           return (
@@ -29,7 +32,7 @@ export function CategoryFilter({ options, value, onChange, controls }: CategoryF
               {active ? (
                 <motion.span className="apis-filter-pill" layoutId="pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
               ) : null}
-              <span className="apis-filter-label">{option.id}</span>
+              <span className="apis-filter-label">{categoryLabel(option.id, lang)}</span>
               <span className="apis-filter-count">{option.count}</span>
             </button>
           )

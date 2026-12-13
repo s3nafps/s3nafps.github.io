@@ -1,30 +1,34 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Download, Menu, Moon, Sun, X, Search } from 'lucide-react'
 import { profile } from '../data/profile.ts'
 import { useMediaQuery } from '../hooks/useMediaQuery.ts'
 import { useScrollSpy } from '../hooks/useScrollSpy.ts'
 import { trapTab } from '../lib/focus.ts'
+import { useLang, type Language } from '../i18n.ts'
+import { panelNames, type OpenPanel } from '../sections/panels.ts'
 import type { Theme } from '../hooks/useTheme.ts'
 import { EASE_OUT } from './motion/ease.ts'
 import './nav.css'
 
 const NAV_ITEMS = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'apis', label: 'APIs' },
-  { id: 'capabilities', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'projects', label: ['Projects', 'Projets', 'المشاريع'] },
+  { id: 'apis', label: ['APIs', 'API', 'الواجهات'] },
+  { id: 'capabilities', label: ['Skills', 'Compétences', 'المهارات'] },
+  { id: 'experience', label: ['Experience', 'Expérience', 'الخبرة'] },
+  { id: 'contact', label: ['Contact', 'Contact', 'التواصل'] },
 ] as const
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id)
 
 type NavProps = {
   theme: Theme
-  onToggleTheme: (origin: { x: number; y: number }) => void
+  open: OpenPanel
 }
 
-export function Nav({ theme, onToggleTheme }: NavProps) {
+export function Nav({ theme, open }: NavProps) {
+  const { lang, setLang, t } = useLang()
+  const names = panelNames(t)
   const active = useScrollSpy(SECTION_IDS)
   const [menuOpen, setMenuOpen] = useState(false)
   const compact = useMediaQuery('(max-width: 920px)')
@@ -64,37 +68,38 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
     }
   }, [menuOpen])
 
-  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    onToggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-  }
-
   return (
     <div ref={shellRef}>
       <header className="nav">
-        <nav className="nav-inner container" aria-label="Primary">
+        <nav className="nav-inner container" aria-label={t('Primary', 'Navigation principale', 'التنقل الرئيسي')}>
           <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>
             <img src="/favicon.svg" width="34" height="34" alt="" />
             <span className="nav-brand-text">{profile.name}</span>
-            <span className="sr-only">, back to top</span>
+            <span className="sr-only">{t(', back to top', ', retour en haut', '، أعلى الصفحة')}</span>
           </a>
 
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
-                  <span className="nav-link-label">{item.label}</span>
+                  <span className="nav-link-label">{t(item.label[0], item.label[1], item.label[2])}</span>
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="nav-tools">
+            <select dir="ltr" aria-label={t('Language', 'Langue', 'اللغة')} value={lang} onChange={e => setLang(e.target.value as Language)}>
+              <option value="en">EN</option><option value="fr">FR</option><option value="ar">ع</option>
+            </select>
+            <button className="icon-btn" title={names.search + ' (Ctrl + K)'} aria-label={names.search} aria-keyshortcuts="Control+k Meta+k" onClick={() => { setMenuOpen(false); open('search') }}>
+              <Search size={18} aria-hidden="true" />
+            </button>
             <button
               type="button"
               className="icon-btn"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={() => { setMenuOpen(false); open('window') }}
+              aria-label={names.window} title={names.window}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -105,7 +110,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
                   transition={{ duration: 0.3, ease: EASE_OUT }}
                   style={{ display: 'grid' }}
                 >
-                  {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+                  {theme !== 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
                 </motion.span>
               </AnimatePresence>
             </button>
@@ -116,7 +121,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
               ref={menuButtonRef}
               type="button"
               className="icon-btn nav-menu-btn"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={menuOpen ? t('Close menu', 'Fermer le menu', 'إغلاق القائمة') : t('Open menu', 'Ouvrir le menu', 'فتح القائمة')}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}
@@ -133,14 +138,14 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
             {NAV_ITEMS.map(item => (
               <li key={item.id}>
                 <a href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
-                  {item.label}
+                  {t(item.label[0], item.label[1], item.label[2])}
                 </a>
               </li>
             ))}
           </ul>
           <div className="mobile-menu-footer">
             <a className="btn btn-primary" href={profile.links.cv} download onClick={() => setMenuOpen(false)}>
-              <Download size={16} aria-hidden="true" /> Download CV
+              <Download size={16} aria-hidden="true" /> {t('Download CV', 'Télécharger le CV', 'تحميل السيرة الذاتية')}
             </a>
             <a className="mobile-menu-email" href={`mailto:${profile.email}`}>{profile.email}</a>
           </div>

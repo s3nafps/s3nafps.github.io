@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { ArrowDownRight } from 'lucide-react'
 import { PixelIcon } from '../components/PixelIcon.tsx'
-import { repoProjects, trackr } from '../data/projects.ts'
+import { useLang } from '../i18n.ts'
+import { artwork, useDirectory } from './projects/directory.ts'
 import type { RepoProject } from '../data/types.ts'
 import { LandingZoneDiagram } from './projects/LandingZoneDiagram.tsx'
 import { RepoCard } from './projects/RepoCard.tsx'
@@ -24,39 +25,29 @@ function visualFor(project: RepoProject): ReactNode {
   }
 }
 
-const icons = {
-  adhealthcheck: 'monitor',
-  trackr: 'phone',
-  'vps-platform': 'server',
-  'gcp-landing-zone': 'cloud',
-} as const
-
 export function Projects() {
+  const { repos, entries } = useDirectory()
+  const { t } = useLang()
+  const title = t('Project directory', 'Répertoire des projets', 'دليل المشاريع')
   return (
     <section id="projects" aria-labelledby="proj-title">
-      <nav className="directory" aria-label="Project directory">
-        <h2 id="proj-title" className="section-title"><PixelIcon name="folder" />Project directory</h2>
+      <nav className="directory" aria-label={title}>
+        <h2 id="proj-title" className="section-title"><PixelIcon name="folder" />{title}</h2>
         <ul>
-          {[...repoProjects, trackr].map(project => (
+          {entries.map(project => (
             <li key={project.slug}>
-              <a href={`#project-${project.slug}`}>
-                <PixelIcon name={icons[project.slug as keyof typeof icons] ?? 'folder'} />
+              <a href={project.href}>
+                <img src={artwork(project.slug)} width="112" height="64" alt="" loading="lazy" />
                 <strong>{project.title}</strong>
                 <span>{project.indexLabel}</span>
                 <ArrowDownRight aria-hidden="true" />
               </a>
             </li>
           ))}
-          <li>
-            <a href="#apis">
-              <PixelIcon name="data" /><strong>Data APIs</strong>
-              <span>Apify Store catalog</span><ArrowDownRight aria-hidden="true" />
-            </a>
-          </li>
         </ul>
       </nav>
       <div className="container stories">
-        {repoProjects.map(project => (
+        {repos.map(project => (
           <RepoCard key={project.slug} project={project} visual={visualFor(project)} />
         ))}
         <TrackrShowcase />
